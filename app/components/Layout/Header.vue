@@ -1,130 +1,98 @@
 <script setup lang="ts">
 const showMobileNav = ref(false);
+const route = useRoute();
+const { account } = useDemoAccount();
+
+const links = [
+  { title: "所有文章", to: "/articles" },
+  { title: "訂閱方案", to: "/plans" },
+  { title: "關於我們", to: "/about" },
+];
+const isActive = (to: string) =>
+  route.path === to || route.path.startsWith(`${to}/`);
+const accountLink = computed(() =>
+  account.value
+    ? { to: "/member", text: "會員中心" }
+    : { to: "/login", text: "登入 / 註冊" },
+);
+/** 內頁大圖直接接在導覽列下方，設計稿沒有分隔線 */
+const hasBanner = computed(() => Boolean(route.meta.banner));
 </script>
 
 <template>
-  <header class="sticky top-0 z-40 bg-primary-100/80 backdrop-blur-xs">
+  <header class="sticky top-0 z-40 bg-primary-100/90 backdrop-blur-sm">
     <div
-      class="mx-auto flex max-w-[1296px] items-center justify-between border-neutral-300 pt-2 pr-2 pb-1 pl-3 md:border-b md:py-9"
+      class="mx-auto flex h-[60px] max-w-[1320px] items-center justify-between px-3 lg:h-[124px]"
     >
       <div class="flex items-center gap-9">
-        <NuxtLink to="/">
-          <figure>
-            <picture>
-              <source
-                media="(max-width: 640px)"
-                srcset="/images/logo-sm.webp"
-                width="68"
-                height="20"
-              />
-              <img
-                src="/images/logo.webp"
-                alt="網站 Logo"
-                width="96"
-                height="28"
-              />
-            </picture>
-          </figure>
+        <NuxtLink
+          to="/"
+          aria-label="Vivre 首頁"
+          class="transition duration-300 hover:opacity-70"
+        >
+          <picture>
+            <source
+              media="(max-width: 1023px)"
+              srcset="/images/logo-sm.webp"
+              width="68"
+              height="20"
+            />
+            <img src="/images/logo.webp" alt="" width="96" height="28" />
+          </picture>
         </NuxtLink>
-        <div class="relative">
-          <input
-            type="text"
-            class="hidden max-w-[276px] rounded-full border border-neutral-200 bg-white py-3 pr-14 pl-5 text-neutral-500 outline-hidden placeholder:text-fs-1 placeholder:text-neutral-300 lg:block"
-            placeholder="搜尋文章"
-            aria-label="搜尋文章"
-          />
-          <img
-            src="/icons/search.webp"
-            alt="搜尋 icon"
-            class="absolute top-1/2 right-5 -translate-y-1/2 cursor-pointer"
-          />
-        </div>
+        <LayoutSearchForm id="header-search" class="hidden lg:block" />
       </div>
-      <nav class="hidden lg:block">
-        <ul class="flex items-center gap-5 text-h6 font-bold text-neutral-500">
-          <li>
+      <nav aria-label="主要導覽" class="hidden lg:block">
+        <ul
+          class="flex items-center gap-[18px] text-h6 font-bold text-neutral-500"
+        >
+          <li v-for="link in links" :key="link.to">
             <NuxtLink
-              to="#"
-              class="px-5 py-2 transition duration-300 hover:text-accent-200"
-              >所有文章</NuxtLink
-            >
-          </li>
-          <li>
-            <NuxtLink
-              to="/plans"
-              class="px-5 py-2 transition duration-300 hover:text-accent-200"
-              :class="$route.path.includes('plans') ? 'text-accent-200' : ''"
-              >訂閱方案</NuxtLink
-            >
-          </li>
-          <li>
-            <NuxtLink
-              to="/about"
-              class="px-5 py-2 transition duration-300 hover:text-accent-200"
-              :class="$route.path.includes('about') ? 'text-accent-200' : ''"
-              >關於我們</NuxtLink
+              :to="link.to"
+              class="group block px-5 py-2 transition duration-300 hover:text-accent-200"
+              :class="isActive(link.to) && 'text-accent-200'"
+              ><span class="link-underline">{{ link.title }}</span></NuxtLink
             >
           </li>
           <li>
             <AtomButton
-              to="/login"
-              text="登入 / 註冊"
-              class="text-h6! font-bold"
+              v-bind="accountLink"
+              size="sm"
+              class="h-[52px]! px-6!"
             />
           </li>
         </ul>
       </nav>
       <button
         type="button"
-        class="block p-3 lg:hidden"
+        class="-mr-1 block cursor-pointer px-3 pt-3.5 pb-2.5 lg:hidden"
         aria-label="開啟導覽選單"
         aria-controls="mobile-navigation"
         :aria-expanded="showMobileNav"
         @click="showMobileNav = true"
       >
-        <img src="/icons/menu.webp" alt="漢堡選單" />
+        <img src="/icons/menu.webp" alt="" width="24" height="24" />
       </button>
     </div>
+    <div
+      v-if="!hasBanner"
+      class="absolute inset-x-3 bottom-0 mx-auto hidden max-w-[1296px] border-b border-neutral-300 lg:block"
+    />
   </header>
 
   <!-- 行動版 Modal 導覽選單 -->
   <LayoutMobileNav v-model:show="showMobileNav">
-    <div class="relative mb-6">
-      <input
-        type="text"
-        class="w-full rounded-full border border-neutral-200 bg-white py-2 pr-14 pl-5 text-neutral-500 outline-hidden placeholder:text-fs-1 placeholder:text-neutral-300"
-        placeholder="搜尋文章"
-        aria-label="搜尋文章"
-      />
-      <img
-        src="/icons/search.webp"
-        alt="搜尋 icon"
-        class="absolute top-1/2 right-5 -translate-y-1/2"
-      />
-    </div>
-
-    <ul class="mb-10 flex flex-col gap-6 text-h6 font-bold text-neutral-500">
-      <li><NuxtLink to="/" class="block p-3">所有文章</NuxtLink></li>
-      <li>
+    <LayoutSearchForm id="menu-search" class="mb-6" />
+    <ul class="mb-10 flex flex-col gap-6 text-h6 font-bold">
+      <li v-for="link in links" :key="link.to">
         <NuxtLink
-          to="/plans"
-          class="block p-3"
-          :class="$route.path.includes('plans') ? 'text-accent-200' : ''"
-          >訂閱方案</NuxtLink
-        >
-      </li>
-      <li>
-        <NuxtLink
-          to="/about"
-          class="block p-3"
-          :class="$route.path.includes('about') ? 'text-accent-200' : ''"
-          >關於我們</NuxtLink
+          :to="link.to"
+          class="block p-3 leading-5 transition duration-300 hover:text-accent-200"
+          :class="isActive(link.to) && 'text-accent-200'"
+          >{{ link.title }}</NuxtLink
         >
       </li>
     </ul>
-
-    <AtomButton to="/login" size="sm" text="登入 / 註冊">
-      登入 / 註冊
-    </AtomButton>
+    <AtomButton v-bind="accountLink" size="sm" />
   </LayoutMobileNav>
 </template>

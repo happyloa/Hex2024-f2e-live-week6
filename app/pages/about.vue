@@ -1,335 +1,167 @@
-<script setup>
-definePageMeta({
-  breadcrumb: "關於我們",
-});
+<script setup lang="ts">
+import { timeline } from "~/data/timeline";
 
-useSeoMeta({
-  title: "關於我們 | 2024 切版直播班 - 內容訂閱網站",
-  ogTitle: "關於我們 | 2024 切版直播班 - 內容訂閱網站",
-});
+definePageMeta({ banner: true });
+usePageSeo("關於我們");
+
+const values = [
+  "熱愛生活,好奇心永存",
+  "品味獨具,講究生活質感",
+  "分享真實生活,啟發生活靈感",
+  "推廣慢生活哲學,注重內在修為",
+];
 </script>
 
 <template>
-  <!-- Banner 區塊 -->
-  <section
-    class="mx-auto h-[240px] max-w-[1296px] bg-[url(/images/mobile/about/banner.webp)] bg-cover bg-center bg-no-repeat sm:h-[454px] sm:bg-[url(/images/desktop/about/banner.webp)]"
-  ></section>
-  <!-- 關於我們主要內容 -->
-  <section class="py-6 pb-10 md:py-20">
-    <div class="mx-auto max-w-[1296px]">
-      <AtomBreadcrumb class="px-3 md:mb-5" />
-      <h1
-        class="mb-10 px-3 text-h1-sm font-black text-neutral-500 md:mb-20 md:text-h1"
-      >
-        關於我們
-      </h1>
-      <article class="mb-6 flex flex-col gap-6 md:mb-[60px] lg:flex-row">
-        <figure>
-          <picture>
-            <source
-              media="(max-width: 640px)"
-              srcset="/images/mobile/about/about-1.webp"
-              width="375"
-              height="200"
-            />
-            <img
-              src="/images/desktop/about/about-1.webp"
-              alt="關於我們圖片 1"
-              class="w-full flex-1"
-              loading="lazy"
-              width="636"
-              height="390"
-              decoding="async"
-            />
-          </picture>
-        </figure>
-        <div class="flex-1 px-6 md:px-10">
-          <h2
-            class="mb-3 font-newsreader text-[1.75rem] font-bold tracking-widest text-neutral-600 md:text-[2rem]"
-          >
-            Vivre
-          </h2>
-          <p class="mb-4 text-fs-1 text-neutral-400 md:mb-9">
-            vivre
-            這個品牌名稱源自法語,意為"生活"、"活著"。它象徵著我們對於高品質生活的熱愛與追求。vivre
-            旨在成為一個分享美好生活體驗、發掘生活質感的平台。
-          </p>
-          <h3 class="mb-3 text-h6 font-bold text-neutral-600">
-            我們的品牌價值
-          </h3>
-          <ul
-            class="flex list-inside list-disc flex-col gap-2 pl-2 text-fs-1 text-neutral-400"
-          >
-            <li>熱愛生活,好奇心永存</li>
-            <li>品味獨具,講究生活質感</li>
-            <li>分享真實生活,啟發生活靈感</li>
-            <li>推廣慢生活哲學,注重內在修為</li>
-          </ul>
-        </div>
-      </article>
-      <article class="flex flex-col-reverse gap-6 lg:flex-row">
-        <div class="flex-1 px-6 md:px-10">
-          <h2
-            class="mb-4 text-h2-sm font-black tracking-widest text-neutral-600 md:mb-9 md:text-h2"
-          >
-            風格特色
-          </h2>
-          <p class="mb-4 text-fs-1 text-neutral-400 md:mb-9">
-            vivre
-            所展現的風格特色,可以用知性、親和、用心、優雅與獨特這些詞語來概括。我們講求內容的原創性與探索精神,不跟風追隨潮流話題,而是真誠分享獨特的生活視角與體驗。無論是旅行、美食、居家、時尚等生活領域,我們都希望能夠呈現出與眾不同、縝密入微、內外兼具的見解,給讀者帶來嶄新的感受和啟迪。
-          </p>
-          <p class="text-fs-1 text-neutral-400 md:mb-9">
-            無論您是對美食、旅行、居家生活還是時尚風尚有獨到的見解和體會,只要切合vivre的價值理念與風格調性,我們都熱烈歡迎您加入這個平台,與我們一起分享和交流生活的點點滴滴。
-          </p>
-        </div>
-        <figure>
-          <picture>
-            <source
-              media="(max-width: 640px)"
-              srcset="/images/mobile/about/about-2.webp"
-              width="375"
-              height="200"
-            />
-            <img
-              src="/images/desktop/about/about-2.webp"
-              alt="關於我們圖片 2"
-              class="w-full flex-1"
-              loading="lazy"
-              width="636"
-              height="390"
-              decoding="async"
-            />
-          </picture>
-        </figure>
-      </article>
+  <div>
+    <div class="mx-auto max-w-[1320px] lg:px-3">
+      <AtomPicture
+        name="about/banner"
+        alt="種滿植物的溫室餐廳"
+        :desktop="[1296, 621]"
+        :mobile="[375, 240]"
+        eager
+        class="h-[240px] w-full object-cover sm:h-[454px]"
+      />
     </div>
-  </section>
-  <!-- 大事記 -->
-  <section class="bg-primary-200 px-3 py-10 md:py-20">
-    <div
-      class="mx-auto flex max-w-[1296px] flex-col justify-between gap-6 md:flex-row"
-    >
-      <h2
-        class="text-center text-h2-sm font-black whitespace-nowrap text-neutral-500 md:text-h2"
-      >
-        大事記
-      </h2>
-      <div class="flex max-w-[836px] flex-col gap-20">
-        <article
-          class="flex flex-col items-start gap-6 font-bold md:gap-[72px] lg:flex-row"
+
+    <section class="pt-[38px] pb-10 md:py-20">
+      <div class="mx-auto max-w-[1320px] xl:px-3">
+        <AtomBreadcrumb
+          :items="[{ title: '關於我們' }]"
+          class="mb-4 px-3 md:mb-8 xl:px-0"
+        />
+        <h1
+          class="mb-[34px] px-3 text-h1-sm font-black text-neutral-500 md:mb-20 md:text-h1 xl:px-0"
         >
-          <h3
-            class="bg-primary p-3 font-newsreader text-[1rem] text-neutral-100 md:text-[1.5rem]"
-          >
-            2020
-          </h3>
-          <div class="flex flex-col gap-6">
-            <div class="flex gap-3 md:gap-4">
-              <h4
-                class="min-w-[38px] text-h6 whitespace-nowrap text-neutral-400 md:min-w-12"
-              >
-                <span class="font-newsreader md:text-h4">5</span>月
-              </h4>
-              <p
-                class="border-l border-neutral-300 pl-3 text-fs-1 font-semibold text-neutral-600 md:pl-4"
-              >
-                創辦人茱麗葉、亞歷山大和幾個好友在巴黎開設 vivre
-                生活部落格,紀錄分享他們對美好生活的想法和體驗。
-              </p>
-            </div>
-            <div class="flex gap-3 md:gap-4">
-              <h4
-                class="min-w-[38px] text-h6 whitespace-nowrap text-neutral-400 md:min-w-12"
-              >
-                <span class="font-newsreader md:text-h4">10</span>月
-              </h4>
-              <p
-                class="border-l border-neutral-300 pl-3 text-fs-1 font-semibold text-neutral-600 md:pl-4"
-              >
-                部落格內容和讀者人數逐漸累積,決定成立 vivre
-                品牌,開發更多元豐富的內容。
-              </p>
-            </div>
+          關於我們
+        </h1>
+        <article
+          v-reveal
+          class="mb-[22px] flex flex-col gap-6 md:mb-[60px] lg:flex-row lg:items-start"
+        >
+          <AtomPicture
+            name="about/about-1"
+            alt="窗台上的紅色抱枕、書本與蠟燭"
+            :desktop="[636, 390]"
+            :mobile="[375, 200]"
+            class="h-[200px] w-full object-cover sm:h-[390px] lg:w-[49.075%] lg:rounded-lg"
+          />
+          <div class="flex-1 px-6 md:px-10">
+            <h2
+              class="mb-3 font-newsreader text-[1.75rem] leading-[30px] font-bold tracking-widest text-neutral-600 md:mb-[15px] md:text-[2rem] md:leading-[38px]"
+            >
+              Vivre
+            </h2>
+            <p class="mb-5 text-fs-1 text-neutral-400 md:mb-10">
+              vivre
+              這個品牌名稱源自法語,意為"生活"、"活著"。它象徵著我們對於高品質生活的熱愛與追求。vivre
+              旨在成為一個分享美好生活體驗、發掘生活質感的平台。
+            </p>
+            <h3 class="mb-4 text-h6 leading-5 font-bold text-neutral-600">
+              我們的品牌價值
+            </h3>
+            <ul class="flex flex-col gap-2 pl-2 text-fs-1 text-neutral-400">
+              <li v-for="value in values" :key="value" class="flex">
+                <span aria-hidden="true" class="w-4">·</span>{{ value }}
+              </li>
+            </ul>
           </div>
         </article>
         <article
-          class="flex flex-col items-start gap-6 font-bold md:gap-[72px] lg:flex-row"
+          v-reveal
+          class="flex flex-col-reverse gap-6 lg:flex-row lg:items-start"
         >
-          <h3
-            class="bg-primary p-3 font-newsreader text-[1rem] text-neutral-100 md:text-[1.5rem]"
-          >
-            2021
-          </h3>
-          <div class="flex flex-col gap-6">
-            <div class="flex gap-3 md:gap-4">
-              <h4
-                class="min-w-[38px] text-h6 whitespace-nowrap text-neutral-400 md:min-w-12"
-              >
-                <span class="font-newsreader md:text-h4">3</span>月
-              </h4>
-              <p
-                class="border-l border-neutral-300 pl-3 text-fs-1 font-semibold text-neutral-600 md:pl-4"
-              >
-                vivre網站正式上線,除了原創文字內容,還加上了視訊、音訊等多媒體形式。
-              </p>
-            </div>
-            <div class="flex gap-3 md:gap-4">
-              <h4
-                class="min-w-[38px] text-h6 whitespace-nowrap text-neutral-400 md:min-w-12"
-              >
-                <span class="font-newsreader md:text-h4">7</span>月
-              </h4>
-              <p
-                class="border-l border-neutral-300 pl-3 text-fs-1 font-semibold text-neutral-600 md:pl-4"
-              >
-                與法國本土品牌合作,推出 vivre
-                首個自有產品線,包括家飾、餐飲用品等生活品味商品。
-              </p>
-            </div>
-            <div class="flex gap-3 md:gap-4">
-              <h4
-                class="min-w-[38px] text-h6 whitespace-nowrap text-neutral-400 md:min-w-12"
-              >
-                <span class="font-newsreader md:text-h4">12</span>月
-              </h4>
-              <p
-                class="border-l border-neutral-300 pl-3 text-fs-1 font-semibold text-neutral-600 md:pl-4"
-              >
-                總瀏覽人次突破 100 萬大關,獲得實體出版社青睞,出版 vivre
-                生活風格書籍。
-              </p>
-            </div>
+          <div class="flex-1 px-6 md:px-10">
+            <h2
+              class="mb-[18px] text-h2-sm font-black text-neutral-600 md:mb-[39px] md:text-h2"
+            >
+              風格特色
+            </h2>
+            <p class="mb-4 text-fs-1 text-neutral-400 md:mb-9">
+              vivre所展現的風格特色,可以用知性、親和、用心、優雅與獨特這些詞語來概括。我們講求內容的原創性與探索精神,不跟風追隨潮流話題,而是真誠分享獨特的生活視角與體驗。無論是旅行、美食、居家、時尚等生活領域,我們都希望能夠呈現出與眾不同、縝密入微、內外兼具的見解,給讀者帶來嶄新的感受和啟迪。
+            </p>
+            <p class="text-fs-1 text-neutral-400">
+              無論您是對美食、旅行、居家生活還是時尚風尚有獨到的見解和體會,只要切合vivre的價值理念與風格調性,我們都熱烈歡迎您加入這個平台,與我們一起分享和交流生活的點點滴滴。
+            </p>
           </div>
-        </article>
-        <article
-          class="flex flex-col items-start gap-6 font-bold md:gap-[72px] lg:flex-row"
-        >
-          <h3
-            class="bg-primary p-3 font-newsreader text-[1rem] text-neutral-100 md:text-[1.5rem]"
-          >
-            2022
-          </h3>
-          <div class="flex flex-col gap-6">
-            <div class="flex gap-3 md:gap-4">
-              <h4
-                class="min-w-[38px] text-h6 whitespace-nowrap text-neutral-400 md:min-w-12"
-              >
-                <span class="font-newsreader md:text-h4">3</span>月
-              </h4>
-              <p
-                class="border-l border-neutral-300 pl-3 text-fs-1 font-semibold text-neutral-600 md:pl-4"
-              >
-                推出 vivre 生活風格線上課程,聘請各領域專家開設有深度的付費課程。
-              </p>
-            </div>
-            <div class="flex gap-3 md:gap-4">
-              <h4
-                class="min-w-[38px] text-h6 whitespace-nowrap text-neutral-400 md:min-w-12"
-              >
-                <span class="font-newsreader md:text-h4">8</span>月
-              </h4>
-              <p
-                class="border-l border-neutral-300 pl-3 text-fs-1 font-semibold text-neutral-600 md:pl-4"
-              >
-                vivre 舉辦首屆 vivre
-                生活節,線上線下同步展開,現場湧入大批品牌粉絲朋友。
-              </p>
-            </div>
-            <div class="flex gap-3 md:gap-4">
-              <h4
-                class="min-w-[38px] text-h6 whitespace-nowrap text-neutral-400 md:min-w-12"
-              >
-                <span class="font-newsreader md:text-h4">10</span>月
-              </h4>
-              <p
-                class="border-l border-neutral-300 pl-3 text-fs-1 font-semibold text-neutral-600 md:pl-4"
-              >
-                vivre 完成 A 輪融資,獲得知名風投資金青睞。
-              </p>
-            </div>
-          </div>
-        </article>
-        <article
-          class="flex flex-col items-start gap-6 font-bold md:gap-[72px] lg:flex-row"
-        >
-          <h3
-            class="bg-primary p-3 font-newsreader text-[1rem] text-neutral-100 md:text-[1.5rem]"
-          >
-            2023
-          </h3>
-          <div class="flex flex-col gap-6">
-            <div class="flex gap-3 md:gap-4">
-              <h4
-                class="min-w-[38px] text-h6 whitespace-nowrap text-neutral-400 md:min-w-12"
-              >
-                <span class="font-newsreader md:text-h4">1</span>月
-              </h4>
-              <p
-                class="border-l border-neutral-300 pl-3 text-fs-1 font-semibold text-neutral-600 md:pl-4"
-              >
-                vivre 宣布品牌願景"探索更美好的生活",並推出全新視覺形象。
-              </p>
-            </div>
-            <div class="flex gap-3 md:gap-4">
-              <h4
-                class="min-w-[38px] text-h6 whitespace-nowrap text-neutral-400 md:min-w-12"
-              >
-                <span class="font-newsreader md:text-h4">5</span>月
-              </h4>
-              <p
-                class="border-l border-neutral-300 pl-3 text-fs-1 font-semibold text-neutral-600 md:pl-4"
-              >
-                正式推出付費訂閱會員服務,提供高階獨家內容和會員優惠。
-              </p>
-            </div>
-            <div class="flex gap-3 md:gap-4">
-              <h4
-                class="min-w-[38px] text-h6 whitespace-nowrap text-neutral-400 md:min-w-12"
-              >
-                <span class="font-newsreader md:text-h4">9</span>月
-              </h4>
-              <p
-                class="border-l border-neutral-300 pl-3 text-fs-1 font-semibold text-neutral-600 md:pl-4"
-              >
-                首次評選年度" vivre
-                生活風格大獎",表彰在各領域具有開創性的人物及品牌。
-              </p>
-            </div>
-            <div class="flex gap-3 md:gap-4">
-              <h4
-                class="min-w-[38px] text-h6 whitespace-nowrap text-neutral-400 md:min-w-12"
-              >
-                <span class="font-newsreader md:text-h4">11</span>月
-              </h4>
-              <p
-                class="border-l border-neutral-300 pl-3 text-fs-1 font-semibold text-neutral-600 md:pl-4"
-              >
-                首次登場的" vivre
-                生活節沙龍"在全球主要城市同步舉行,線上線下吸引百萬人觀看。
-              </p>
-            </div>
-          </div>
+          <AtomPicture
+            name="about/about-2"
+            alt="木桌上的沙拉與白酒"
+            :desktop="[636, 390]"
+            :mobile="[375, 200]"
+            class="h-[200px] w-full object-cover sm:h-[390px] lg:w-[49.075%] lg:rounded-lg"
+          />
         </article>
       </div>
-    </div>
-  </section>
-  <!-- 品牌願景 -->
-  <section class="px-3 py-10 md:py-20">
-    <div class="mx-auto max-w-[856px] px-3 text-fs-1 text-neutral-400 md:px-10">
-      <h2
-        class="mb-6 text-center text-h2-sm font-black text-neutral-500 md:mb-9 md:text-h2"
+    </section>
+
+    <!-- 大事記 -->
+    <section class="bg-primary-200 px-3 py-10 md:pt-20 md:pb-[104px]">
+      <div
+        class="mx-auto flex max-w-[1296px] flex-col gap-6 md:flex-row md:justify-between md:px-8 xl:pr-[33px]"
       >
-        品牌願景
-      </h2>
-      <p class="mb-6 md:mb-9">
-        我們的目標不僅是為讀者提供高水準的內容,更希望能真正啟發和影響讀者的生活方式與價值觀,引領走向更有意義、品質與質感的生活體驗。我們相信,生活的意義不僅僅在於外在物質條件的滿足,更多的是一種心靈層面的追求,一種對美好事物的不懈向往。因此,vivre
-        的定位是成為啟迪現代人內在生活的引路人,給予靈感啟迪,引領讀者去體驗生活的真諦。
-      </p>
-      <p>
-        我們衷心期盼,vivre
-        能為現代人的生活帶來無限靈感啟發,讓每個人的生活之路不僅優雅、從容,更有內在的意義與價值,豐富而燦爛。讓我們共同努力,將生活過得更有滋有味!期待您一同加入
-        vivre,攜手同行這段美妙的人生旅程。
-      </p>
-    </div>
-  </section>
+        <h2
+          class="text-center text-h2-sm font-black whitespace-nowrap text-neutral-500 md:text-h2"
+        >
+          大事記
+        </h2>
+        <ol class="flex max-w-[835px] flex-col gap-20 px-3 md:px-0">
+          <li
+            v-for="{ year, events } in timeline"
+            :key="year"
+            v-reveal
+            class="flex flex-col items-start gap-[22px] lg:flex-row lg:gap-[72px]"
+          >
+            <h3
+              class="bg-primary px-[11px] py-3 font-newsreader text-base leading-[22px] font-bold tracking-widest text-neutral-100 md:text-2xl md:leading-[30px]"
+            >
+              {{ year }}
+            </h3>
+            <ul class="flex flex-col gap-6">
+              <li
+                v-for="{ month, text } in events"
+                :key="month"
+                class="flex gap-3 md:gap-4"
+              >
+                <h4
+                  class="min-w-[38px] text-h6 leading-6 font-bold whitespace-nowrap text-neutral-400 md:w-12 md:min-w-0 md:shrink-0"
+                >
+                  <span class="font-newsreader md:text-h4">{{ month }}</span>月
+                </h4>
+                <p
+                  class="border-l border-neutral-300 pl-3 text-fs-1 font-semibold text-neutral-600 md:pl-4"
+                >
+                  {{ text }}
+                </p>
+              </li>
+            </ul>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 品牌願景 -->
+    <section class="px-3 py-10 md:pt-[83px] md:pb-20">
+      <div
+        v-reveal
+        class="mx-auto max-w-[856px] px-3 text-fs-1 text-neutral-400 md:px-10"
+      >
+        <h2
+          class="mb-6 text-center text-h2-sm font-black text-neutral-500 md:mb-9 md:text-h2"
+        >
+          品牌願景
+        </h2>
+        <p class="mb-6 md:mb-9">
+          我們的目標不僅是為讀者提供高水準的內容,更希望能真正啟發和影響讀者的生活方式與價值觀,引領走向更有意義、品質與質感的生活體驗。我們相信,生活的意義不僅僅在於外在物質條件的滿足,更多的是一種心靈層面的追求,一種對美好事物的不懈向往。因此,vivre
+          的定位是成為啟迪現代人內在生活的引路人,給予靈感啟迪,引領讀者去體驗生活的真諦。
+        </p>
+        <p>
+          我們衷心期盼,vivre
+          能為現代人的生活帶來無限靈感啟發,讓每個人的生活之路不僅優雅、從容,更有內在的意義與價值,豐富而燦爛。讓我們共同努力,將生活過得更有滋有味!期待您一同加入
+          vivre,攜手同行這段美妙的人生旅程。
+        </p>
+      </div>
+    </section>
+  </div>
 </template>

@@ -7,6 +7,7 @@ export default defineNuxtConfig({
 
   // 網站 meta 設定
   app: {
+    pageTransition: { name: "page", mode: "out-in" },
     head: {
       title: "2024 切版直播班 - 內容訂閱網站",
       htmlAttrs: {
@@ -36,8 +37,13 @@ export default defineNuxtConfig({
       ],
     },
   },
-  modules: ["nuxt-swiper"],
   css: ["~/assets/css/main.css"],
+  // 舊版文章網址
+  routeRules: {
+    "/article": {
+      redirect: { to: "/articles/private-island-camping", statusCode: 301 },
+    },
+  },
   vite: {
     plugins: [tailwindcss()],
   },

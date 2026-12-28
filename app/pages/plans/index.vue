@@ -1,232 +1,48 @@
-<script setup>
-definePageMeta({
-  breadcrumb: "訂閱方案",
-});
+<script setup lang="ts">
+import { billingOptions, plans, type Billing } from "~/data/plans";
 
-useSeoMeta({
-  title: "訂閱方案 | 2024 切版直播班 - 內容訂閱網站",
-  ogTitle: "訂閱方案 | 2024 切版直播班 - 內容訂閱網站",
-});
+usePageSeo("訂閱方案");
+const billing = ref<Billing>("yearly");
 </script>
 
 <template>
-  <section class="px-3 pt-4 pb-[60px] md:py-[100px]">
+  <section class="px-3 pt-[30px] pb-[60px] md:py-[100px]">
     <div class="mx-auto max-w-[1296px]">
-      <AtomBreadcrumb class="mb-2 md:mb-5" />
+      <AtomBreadcrumb
+        :items="[{ title: '訂閱方案' }]"
+        class="mb-[23px] md:mb-8"
+      />
       <h1
         class="mb-10 text-h1-sm font-black text-neutral-500 md:mb-[60px] md:text-h1"
       >
         訂閱方案
       </h1>
       <div
-        class="mx-auto mb-6 flex max-w-[416px] justify-center text-h6 md:mb-10 md:gap-6"
+        role="group"
+        aria-label="繳費方式"
+        class="mx-auto mb-6 flex max-w-[416px] text-h6 md:mb-[38px] md:gap-6"
       >
-        <button type="button" class="flex-1 bg-accent-200 p-3 text-white">
-          年繳
-        </button>
         <button
+          v-for="option in billingOptions"
+          :key="option.id"
           type="button"
-          class="flex-1 bg-transparent p-3 text-neutral-400 transition duration-300 hover:bg-accent-200 hover:text-white"
+          :aria-pressed="billing === option.id"
+          class="h-[46px] flex-1 cursor-pointer transition duration-300"
+          :class="
+            billing === option.id
+              ? 'bg-accent-200 text-white'
+              : 'text-neutral-400 hover:bg-accent-100 hover:text-accent-300'
+          "
+          @click="billing = option.id"
         >
-          月繳
+          {{ option.label }}
         </button>
       </div>
-      <main>
-        <ul class="grid gap-6 text-neutral-400 lg:grid-cols-3">
-          <li
-            class="rounded-xl border border-primary-300 bg-white p-6 transition duration-300 md:p-10"
-          >
-            <article class="flex h-full flex-col">
-              <header class="mb-9 text-center md:mb-[60px] md:pb-10">
-                <h2 class="mb-4 text-h6 font-bold md:text-h5 md:font-black">
-                  輕量型
-                </h2>
-                <h3
-                  class="font-newsreader text-[2rem] font-bold tracking-widest md:text-[2.5rem] md:leading-[48px]"
-                >
-                  NT 99
-                  <span class="font-serif text-h5 font-black md:text-h4"
-                    >/ 月</span
-                  >
-                </h3>
-              </header>
-              <ul
-                class="mb-[60px] flex flex-col gap-7 text-h6 font-bold md:gap-6 md:text-h5"
-              >
-                <li class="flex gap-2">
-                  <img
-                    src="/icons/check-square-filled.webp"
-                    alt="打勾 icon"
-                    class="size-5 md:size-6"
-                  />每月最新文章無限閱讀
-                </li>
-                <li class="flex gap-2">
-                  <img
-                    src="/icons/check-square-filled.webp"
-                    alt="打勾 icon"
-                    class="size-5 md:size-6"
-                  />專屬會員限定內容
-                </li>
-                <li class="flex gap-2">
-                  <img
-                    src="/icons/check-square-filled.webp"
-                    alt="打勾 icon"
-                    class="size-5 md:size-6"
-                  />定期電子報
-                </li>
-              </ul>
-              <AtomButton
-                intent="gray"
-                text="我要訂閱"
-                to="/plans/payment"
-                hasIcon
-                class="mt-auto"
-              />
-            </article>
-          </li>
-          <li
-            class="rounded-xl border border-primary-300 bg-white p-6 transition duration-300 md:p-10"
-          >
-            <article class="flex h-full flex-col">
-              <header class="mb-9 text-center md:mb-[60px] md:pb-10">
-                <h2 class="mb-4 text-h6 font-bold md:text-h5 md:font-black">
-                  玩咖型
-                </h2>
-                <h3
-                  class="font-newsreader text-[2rem] font-bold tracking-widest md:text-[2.5rem] md:leading-[48px]"
-                >
-                  NT 159
-                  <span class="font-serif text-h5 font-black md:text-h4"
-                    >/ 月</span
-                  >
-                </h3>
-              </header>
-              <ul
-                class="mb-[60px] flex flex-col gap-7 text-h6 font-bold md:gap-6 md:text-h5"
-              >
-                <li class="flex gap-2">
-                  <img
-                    src="/icons/check-square-filled.webp"
-                    alt="打勾 icon"
-                    class="size-5 md:size-6"
-                  />每月最新文章無限閱讀
-                </li>
-                <li class="flex gap-2">
-                  <img
-                    src="/icons/check-square-filled.webp"
-                    alt="打勾 icon"
-                    class="size-5 md:size-6"
-                  />專屬會員限定內容
-                </li>
-                <li class="flex gap-2">
-                  <img
-                    src="/icons/check-square-filled.webp"
-                    alt="打勾 icon"
-                    class="size-5 md:size-6"
-                  />定期電子報
-                </li>
-                <li class="flex gap-2">
-                  <img
-                    src="/icons/check-square-filled.webp"
-                    alt="打勾 icon"
-                    class="size-5 md:size-6"
-                  />年度精選禮物
-                </li>
-              </ul>
-              <AtomButton
-                intent="gray"
-                text="我要訂閱"
-                to="/plans/payment"
-                hasIcon
-                class="mt-auto"
-              />
-            </article>
-          </li>
-          <li
-            class="rounded-xl border-2 border-accent-200 bg-white p-6 transition duration-300 md:p-10"
-          >
-            <article class="flex h-full flex-col">
-              <header class="mb-9 text-center md:mb-[60px]">
-                <h2 class="mb-4 text-h6 font-bold md:text-h5 md:font-black">
-                  家庭型
-                </h2>
-                <h3
-                  class="mb-4 font-newsreader text-[2rem] font-bold tracking-widest text-accent-200 md:text-[2.5rem] md:leading-[48px]"
-                >
-                  NT 599
-                  <span
-                    class="font-serif text-h5 font-black text-neutral-300 md:text-h4"
-                    >/ 月</span
-                  >
-                </h3>
-                <span
-                  class="font-newsreader text-[1.25rem] leading-[24px] font-bold tracking-widest text-neutral-300 line-through md:text-[1.375rem]"
-                  >NT 899</span
-                >
-              </header>
-              <ul
-                class="mb-[60px] flex flex-col gap-7 text-h6 font-bold text-neutral-500 md:gap-6 md:text-h5"
-              >
-                <li class="flex gap-2">
-                  <img
-                    src="/icons/check-square-filled-darker.webp"
-                    alt="打勾 icon"
-                    class="size-5 md:size-6"
-                  />每月最新文章無限閱讀
-                </li>
-                <li class="flex gap-2">
-                  <img
-                    src="/icons/check-square-filled-darker.webp"
-                    alt="打勾 icon"
-                    class="size-5 md:size-6"
-                  />專屬會員限定內容
-                </li>
-                <li class="flex gap-2">
-                  <img
-                    src="/icons/check-square-filled-darker.webp"
-                    alt="打勾 icon"
-                    class="size-5 md:size-6"
-                  />定期電子報
-                </li>
-                <li class="flex gap-2">
-                  <img
-                    src="/icons/check-square-filled-darker.webp"
-                    alt="打勾 icon"
-                    class="size-5 md:size-6"
-                  />年度精選禮物
-                </li>
-                <li class="flex gap-2">
-                  <img
-                    src="/icons/check-square-filled-darker.webp"
-                    alt="打勾 icon"
-                    class="size-5 md:size-6"
-                  />24/7 優先客戶服務
-                </li>
-                <li class="flex gap-2">
-                  <img
-                    src="/icons/check-square-filled-darker.webp"
-                    alt="打勾 icon"
-                    class="size-5 md:size-6"
-                  />為每個成員量身打造專屬行程
-                </li>
-                <li class="flex gap-2">
-                  <img
-                    src="/icons/check-square-filled-darker.webp"
-                    alt="打勾 icon"
-                    class="size-5 md:size-6"
-                  />最多 5 個家庭成員共享
-                </li>
-              </ul>
-              <AtomButton
-                text="我要訂閱"
-                to="/plans/payment"
-                hasIcon
-                class="mt-auto"
-              />
-            </article>
-          </li>
-        </ul>
-      </main>
+      <ul class="grid gap-6 lg:grid-cols-3">
+        <li v-for="plan in plans" :key="plan.id">
+          <PlanCard :plan="plan" :billing="billing" />
+        </li>
+      </ul>
     </div>
   </section>
 </template>

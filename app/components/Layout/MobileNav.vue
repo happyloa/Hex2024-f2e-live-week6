@@ -58,14 +58,14 @@ onMounted(() => {
     id="mobile-navigation"
     ref="dialog"
     aria-label="網站導覽"
-    class="fixed inset-0 m-0 h-dvh max-h-none w-full max-w-none overflow-y-auto border-0 bg-primary-100 px-3 py-[76px] text-neutral-500"
+    class="mobile-nav fixed inset-0 m-0 h-dvh max-h-none w-full max-w-none overflow-y-auto border-0 bg-primary-100 px-3 py-[76px] text-neutral-500"
     @close="close"
     @keydown.tab="trapFocus"
   >
     <button
       type="button"
       autofocus
-      class="absolute top-2 right-3 p-3"
+      class="absolute top-2 right-3 cursor-pointer p-3"
       aria-label="關閉導覽選單"
       @click="close"
     >
