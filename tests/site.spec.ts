@@ -1,5 +1,5 @@
 import { expect, pages, test } from "./fixtures";
-import { test as plain, type Response } from "@playwright/test";
+import { test as plain } from "@playwright/test";
 
 test("所有內部連結都能開啟，且頁面用字都在子集字型內", async ({ request }) => {
   const seen = new Set(pages);
@@ -56,15 +56,18 @@ test("所有內部連結都能開啟，且頁面用字都在子集字型內", as
 test("每一頁只下載自己那組字型", async ({ page }) => {
   const sizes: Record<string, number> = {};
   for (const url of ["/", "/articles/private-island-camping"]) {
-    let total = 0;
-    const count = async (response: Response) => {
-      if (response.url().includes("/_fonts/"))
-        total += (await response.body()).length / 1024;
-    };
-    page.on("response", count);
     await page.goto(url, { waitUntil: "networkidle" });
-    page.off("response", count);
-    sizes[url] = Math.round(total);
+    sizes[url] = await page.evaluate(() =>
+      performance
+        .getEntriesByType("resource")
+        .filter(({ name }) => name.includes("/_fonts/"))
+        .reduce(
+          (total, entry) =>
+            total + (entry as PerformanceResourceTiming).encodedBodySize / 1024,
+          0,
+        ),
+    );
+    expect(sizes[url]).toBeGreaterThan(0);
   }
   // 分組失效時，首頁會多載其他頁面的字型
   expect(sizes["/"]).toBeLessThan(300);
