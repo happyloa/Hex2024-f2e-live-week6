@@ -220,7 +220,7 @@ const amountClass =
                 intent="gray"
                 size="sm"
                 text="套用"
-                class="px-5!"
+                class="max-md:px-4! md:px-5!"
                 @click="applyCoupon"
               />
             </div>

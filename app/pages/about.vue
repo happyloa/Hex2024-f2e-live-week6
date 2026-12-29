@@ -81,8 +81,8 @@ const values = [
               風格特色
             </h2>
             <p class="mb-4 text-fs-1 text-neutral-400 md:mb-9">
-              vivre
-              所展現的風格特色,可以用知性、親和、用心、優雅與獨特這些詞語來概括。我們講求內容的原創性與探索精神,不跟風追隨潮流話題,而是真誠分享獨特的生活視角與體驗。無論是旅行、美食、居家、時尚等生活領域,我們都希望能夠呈現出與眾不同、縝密入微、內外兼具的見解,給讀者帶來嶄新的感受和啟迪。
+              vivre<span class="max-md:hidden">{{ " " }}</span
+              >所展現的風格特色,可以用知性、親和、用心、優雅與獨特這些詞語來概括。我們講求內容的原創性與探索精神,不跟風追隨潮流話題,而是真誠分享獨特的生活視角與體驗。無論是旅行、美食、居家、時尚等生活領域,我們都希望能夠呈現出與眾不同、縝密入微、內外兼具的見解,給讀者帶來嶄新的感受和啟迪。
             </p>
             <p class="text-fs-1 text-neutral-400">
               無論您是對美食、旅行、居家生活還是時尚風尚有獨到的見解和體會,只要切合vivre的價值理念與風格調性,我們都熱烈歡迎您加入這個平台,與我們一起分享和交流生活的點點滴滴。
@@ -100,7 +100,7 @@ const values = [
     </section>
 
     <!-- 大事記 -->
-    <section class="bg-primary-200 px-3 py-10 md:pt-20 md:pb-[104px]">
+    <section class="bg-primary-200 px-3 py-10 md:pt-[81px] md:pb-[104px]">
       <div
         class="mx-auto flex max-w-[1296px] flex-col gap-6 md:flex-row md:justify-between md:px-8 xl:pr-[33px]"
       >
@@ -114,10 +114,10 @@ const values = [
             v-for="{ year, events } in timeline"
             :key="year"
             v-reveal
-            class="flex flex-col items-start gap-[22px] lg:flex-row lg:gap-[72px]"
+            class="flex flex-col items-start gap-[25px] md:gap-[22px] lg:flex-row lg:gap-[72px]"
           >
             <h3
-              class="bg-primary px-[11px] py-3 font-newsreader text-base leading-[22px] font-bold tracking-widest text-neutral-100 md:text-2xl md:leading-[30px]"
+              class="-mt-px bg-primary px-[11px] py-[11px] font-newsreader text-base leading-[22px] font-bold tracking-widest text-neutral-100 md:mt-0 md:py-3 md:text-2xl md:leading-[30px]"
             >
               {{ year }}
             </h3>
@@ -125,7 +125,7 @@ const values = [
               <li
                 v-for="{ month, text } in events"
                 :key="month"
-                class="flex gap-3 md:gap-4"
+                class="flex gap-3 md:min-h-[29px] md:gap-4"
               >
                 <h4
                   class="min-w-[38px] text-h6 leading-6 font-bold whitespace-nowrap text-neutral-400 md:w-12 md:min-w-0 md:shrink-0"
@@ -133,7 +133,7 @@ const values = [
                   <span class="font-newsreader md:text-h4">{{ month }}</span>月
                 </h4>
                 <p
-                  class="border-l border-neutral-300 pl-3 text-fs-1 text-[#09090b] md:pl-4"
+                  class="-mr-1 border-l border-neutral-300 pl-3 text-fs-1 text-[#09090b] md:mr-0 md:pl-4"
                 >
                   {{ text }}
                 </p>
@@ -145,13 +145,13 @@ const values = [
     </section>
 
     <!-- 品牌願景 -->
-    <section class="px-3 py-10 md:pt-[83px] md:pb-20">
+    <section class="px-3 py-10 md:py-20">
       <div
         v-reveal
         class="mx-auto max-w-[856px] px-3 text-fs-1 text-neutral-400 md:px-10"
       >
         <h2
-          class="mb-6 text-center text-h2-sm font-black text-neutral-500 md:mb-9 md:text-h2"
+          class="mb-6 text-center text-h2-sm font-black text-neutral-500 md:mb-[37px] md:text-h2"
         >
           品牌願景
         </h2>

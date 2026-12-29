@@ -7,7 +7,7 @@ defineProps<{ to: RouteLocationRaw }>();
 <template>
   <NuxtLink
     :to="to"
-    class="block rounded-sm bg-primary-300 px-2 py-1 font-bold whitespace-nowrap text-primary transition duration-300 hover:bg-primary hover:text-white"
+    class="block rounded-sm bg-primary-300 py-1 pr-[calc(0.5rem-0.1em)] pl-2 font-bold whitespace-nowrap text-primary transition duration-300 hover:bg-primary hover:text-white"
   >
     <slot />
   </NuxtLink>

@@ -33,8 +33,10 @@ const providers = ["Google", "Facebook"];
       >
         {{ action }}
       </h1>
-      <!-- 設計稿桌面版的欄位與按鈕比分隔線窄 14px -->
-      <div class="mb-6 flex flex-col gap-4 md:mr-3.5 md:mb-10">
+      <!-- 設計稿桌面版的欄位與按鈕比分隔線窄 14px；欄位只有手機版是圓角 -->
+      <div
+        class="mb-6 flex flex-col gap-4 md:mr-3.5 md:mb-10 max-md:[&_input]:rounded-lg"
+      >
         <FormField
           id="account"
           v-model="form.account"
@@ -88,10 +90,10 @@ const providers = ["Google", "Facebook"];
           <img
             :src="`/icons/${provider.toLowerCase()}.svg`"
             alt=""
-            width="18"
-            height="18"
+            width="16"
+            height="16"
           />
-          使用 {{ provider }} {{ action }}
+          <span class="-mr-[0.1em]">使用 {{ provider }} {{ action }}</span>
         </button>
       </div>
       <p

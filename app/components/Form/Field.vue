@@ -11,7 +11,7 @@ const { type = "text" } = defineProps<{
 }>();
 const model = defineModel<string>({ required: true });
 const fieldClass =
-  "w-full rounded-lg bg-neutral-100 px-4 py-3 text-fs-1 font-normal text-neutral-500 outline-1 -outline-offset-1 outline-transparent transition duration-300 placeholder:text-neutral-300 hover:bg-neutral-200/60 focus:bg-white focus:outline-accent-200 aria-invalid:outline-special-danger";
+  "w-full bg-neutral-100 px-4 py-3 text-fs-1 font-normal text-neutral-500 outline-1 -outline-offset-1 outline-transparent transition duration-300 placeholder:text-neutral-300 hover:bg-neutral-200/60 focus:bg-white focus:outline-accent-200 aria-invalid:outline-special-danger";
 </script>
 
 <template>

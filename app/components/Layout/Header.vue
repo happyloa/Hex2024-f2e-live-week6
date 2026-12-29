@@ -8,8 +8,6 @@ const links = [
   { title: "訂閱方案", to: "/plans" },
   { title: "關於我們", to: "/about" },
 ];
-const isActive = (to: string) =>
-  route.path === to || route.path.startsWith(`${to}/`);
 const accountLink = computed(() =>
   account.value
     ? { to: "/member", text: "會員中心" }
@@ -53,7 +51,6 @@ const isArticle = computed(() => route.path.startsWith("/articles/"));
             <NuxtLink
               :to="link.to"
               class="group block px-5 py-2 transition duration-300 hover:text-accent-200"
-              :class="isActive(link.to) && 'text-accent-200'"
               ><span class="link-underline">{{ link.title }}</span></NuxtLink
             >
           </li>
@@ -91,7 +88,6 @@ const isArticle = computed(() => route.path.startsWith("/articles/"));
         <NuxtLink
           :to="link.to"
           class="block p-3 leading-5 transition duration-300 hover:text-accent-200"
-          :class="isActive(link.to) && 'text-accent-200'"
           >{{ link.title }}</NuxtLink
         >
       </li>

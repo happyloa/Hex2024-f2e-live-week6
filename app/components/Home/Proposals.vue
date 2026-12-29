@@ -42,14 +42,16 @@ const items = proposals.map((item) => ({
           v-for="(item, i) in items"
           :key="item.slug"
           class="w-[308px] xl:w-[306px]"
-          :class="i < 2 && 'xl:translate-y-16'"
+          :class="
+            i < 2 ? 'xl:translate-y-16' : i === 3 && 'xl:-translate-y-[3px]'
+          "
         >
           <NuxtLink
             :to="articlePath(item.slug)"
             class="group relative block h-[236px] text-h6 font-bold"
           >
             <span
-              class="absolute -top-4 left-4 z-10 flex items-center gap-2 rounded-sm border border-accent-100 bg-white px-3 py-1.5 leading-5 text-accent-300"
+              class="absolute -top-4 left-4 z-10 flex items-center gap-2 rounded-sm bg-white py-2 pr-[calc(0.75rem-0.1em)] pl-3 leading-5 text-accent-300 outline -outline-offset-1 outline-accent-100"
             >
               <svg
                 aria-hidden="true"

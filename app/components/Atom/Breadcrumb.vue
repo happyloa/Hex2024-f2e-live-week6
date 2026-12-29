@@ -14,11 +14,13 @@ const crumbs = computed<Crumb[]>(() => [{ title: "首頁", to: "/" }, ...items])
     aria-label="麵包屑"
     class="text-sm font-medium tracking-wider md:pt-3 md:text-fs-1 md:font-medium"
   >
-    <ol class="flex flex-wrap gap-x-[5px] leading-6 text-neutral-400">
+    <ol
+      class="flex flex-wrap gap-x-[5.5px] leading-6 text-neutral-400 md:gap-x-[5px]"
+    >
       <li
         v-for="(crumb, i) in crumbs"
         :key="crumb.title"
-        class="flex gap-x-[5px]"
+        class="flex gap-x-[5.5px] md:gap-x-[5px]"
       >
         <span
           v-if="i === crumbs.length - 1"

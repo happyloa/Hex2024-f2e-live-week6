@@ -35,10 +35,12 @@ defineProps<{ plan: Plan; billing: Billing }>();
       </p>
       <p
         v-if="plan.originalPrice"
-        class="mt-4 font-newsreader text-xl leading-6 font-bold tracking-widest text-neutral-300"
+        class="mt-4 font-newsreader text-xl leading-6 font-bold tracking-[0.075em] text-neutral-300 md:text-[1.375rem] md:leading-6"
       >
         <span class="sr-only">原價</span>
-        <s>{{ formatPrice(plan.originalPrice[billing]) }}</s>
+        <s class="decoration-1">{{
+          formatPrice(plan.originalPrice[billing])
+        }}</s>
       </p>
     </header>
     <ul
