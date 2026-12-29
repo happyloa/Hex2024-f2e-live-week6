@@ -35,7 +35,7 @@ function search() {
       aria-label="搜尋"
       class="absolute top-1/2 right-3 -translate-y-1/2 cursor-pointer p-2 transition duration-300 hover:scale-110"
     >
-      <img src="/icons/search.webp" alt="" width="24" height="24" />
+      <img src="/icons/search.svg" alt="" width="24" height="24" />
     </button>
   </form>
 </template>

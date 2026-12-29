@@ -26,3 +26,5 @@ logs
 
 # Verification artifacts
 .verification
+test-results
+playwright-report

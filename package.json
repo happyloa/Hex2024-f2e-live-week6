@@ -5,13 +5,13 @@
   "scripts": {
     "build": "nuxt build",
     "dev": "nuxt dev",
-    "generate": "nuxt generate",
-    "preview": "nuxt preview",
+    "preview": "node tests/serve.mjs",
     "postinstall": "nuxt prepare",
     "typecheck": "nuxt typecheck",
+    "test": "playwright test",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "verify": "npm run format:check && npm run typecheck && npm run build"
+    "verify": "npm run format:check && npm run typecheck && npm run build && npm run test"
   },
   "dependencies": {
     "nuxt": "^4.6.4"
@@ -20,9 +20,13 @@
     "@fontsource-variable/newsreader": "^6.0.2",
     "@fontsource-variable/noto-serif-tc": "^6.0.0",
     "@fontsource/libertinus-sans": "^6.0.1",
+    "@playwright/test": "^1.66.1",
     "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "^24.19.5",
+    "harfbuzzjs": "^1.6.4",
     "prettier": "^3.10.3",
     "prettier-plugin-tailwindcss": "^0.8.1",
+    "subset-font": "^2.10.0",
     "tailwindcss": "^4.3.5",
     "typescript": "~5.9.3",
     "vue-tsc": "^3.4.5"

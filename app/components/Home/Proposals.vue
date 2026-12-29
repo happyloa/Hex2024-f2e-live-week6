@@ -64,7 +64,7 @@ const items = proposals.map((item) => ({
               </svg>
               {{ item.label }}
             </span>
-            <span class="block size-full overflow-hidden rounded-t">
+            <span class="relative block size-full overflow-hidden rounded-t">
               <img
                 :src="`/images/desktop/home/${item.image}.webp`"
                 alt=""
@@ -73,6 +73,9 @@ const items = proposals.map((item) => ({
                 loading="lazy"
                 decoding="async"
                 class="size-full object-cover transition duration-500 group-hover:scale-105"
+              />
+              <span
+                class="absolute inset-0 bg-neutral-600/40 opacity-0 transition duration-500 group-hover:opacity-100"
               />
             </span>
             <span

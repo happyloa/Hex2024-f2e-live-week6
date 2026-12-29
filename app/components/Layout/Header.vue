@@ -35,15 +35,13 @@ const isArticle = computed(() => route.path.startsWith("/articles/"));
           aria-label="Vivre 首頁"
           class="transition duration-300 hover:opacity-70"
         >
-          <picture>
-            <source
-              media="(max-width: 1023px)"
-              srcset="/images/logo-sm.webp"
-              width="68"
-              height="20"
-            />
-            <img src="/images/logo.webp" alt="" width="96" height="28" />
-          </picture>
+          <img
+            src="/images/logo.svg"
+            alt=""
+            width="96"
+            height="28"
+            class="h-5 w-[68px] lg:h-7 lg:w-24"
+          />
         </NuxtLink>
         <LayoutSearchForm id="header-search" class="hidden lg:block" />
       </div>
@@ -76,7 +74,7 @@ const isArticle = computed(() => route.path.startsWith("/articles/"));
         :aria-expanded="showMobileNav"
         @click="showMobileNav = true"
       >
-        <img src="/icons/menu.webp" alt="" width="24" height="24" />
+        <img src="/icons/menu.svg" alt="" width="24" height="24" />
       </button>
     </div>
     <div

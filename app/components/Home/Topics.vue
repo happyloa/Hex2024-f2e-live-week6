@@ -23,7 +23,10 @@ import { topicPath, topics } from "~/data/articles";
               alt=""
               :desktop="[306, 200]"
               :mobile="[351, 84]"
-              class="absolute inset-0 -z-10 size-full object-cover transition duration-500 group-hover:scale-105 group-hover:brightness-75"
+              class="absolute inset-0 -z-10 size-full object-cover transition duration-500 group-hover:scale-105"
+            />
+            <span
+              class="absolute inset-0 -z-10 bg-neutral-600/40 opacity-0 transition duration-500 group-hover:opacity-100"
             />
             <h3>{{ topic.name }}</h3>
           </NuxtLink>

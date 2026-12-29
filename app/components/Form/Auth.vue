@@ -86,7 +86,7 @@ const providers = ["Google", "Facebook"];
           @click="enter(`${provider} 會員`)"
         >
           <img
-            :src="`/icons/${provider.toLowerCase()}.webp`"
+            :src="`/icons/${provider.toLowerCase()}.svg`"
             alt=""
             width="18"
             height="18"

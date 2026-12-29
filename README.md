@@ -21,24 +21,30 @@ npm run dev
 | 指令                | 用途                              |
 | ------------------- | --------------------------------- |
 | `npm run dev`       | 啟動開發伺服器                    |
-| `npm run build`     | 建置正式版 Node.js 伺服器         |
-| `npm run preview`   | 預覽正式版                        |
-| `npm run generate`  | 產生靜態網站至 `.output/public`   |
+| `npm run build`     | 產生靜態網站至 `dist`             |
+| `npm run preview`   | 預覽 `dist`                       |
+| `npm test`          | 用 Playwright 測試 `dist`         |
 | `npm run typecheck` | 檢查 Nuxt、Vue 與 TypeScript 型別 |
 | `npm run format`    | 格式化原始碼及排序 Tailwind 類別  |
-| `npm run verify`    | 檢查格式、型別及正式版建置        |
+| `npm run verify`    | 檢查格式與型別，建置後執行測試    |
 | `npm audit`         | 查詢最新依賴漏洞報告              |
 
-Node.js 部署於建置後執行 `node .output/server/index.mjs`；純展示網站也可直接部署 `npm run generate` 的靜態輸出。
+所有頁面都在建置時產生 HTML，部署後不需要伺服器程式。Cloudflare Pages 使用 `npm run build` 與輸出目錄 `dist`，轉址與快取標頭由 Nitro 寫入 `dist/_redirects` 與 `dist/_headers`。新頁面如果沒有任何不帶參數的連結指向它，要加進 `nuxt.config.ts` 的 `prerender.routes`，否則不會產生。
 
-Cloudflare Pages 使用 `npm run build` 與輸出目錄 `dist`。`wrangler.jsonc` 記錄正式與預覽部署共用的相容日期，並啟用 Nuxt 伺服器所需的 `nodejs_compat`；只設定 Nuxt 的 `compatibilityDate` 不會替 Pages 部署開啟此旗標。
+測試使用電腦上已安裝的 Chrome，跑之前要先建置。涵蓋主要操作流程、hover 與錯誤狀態、站內連結、六種寬度的水平捲動，以及字型是否缺字。設定 `BASE_URL` 可以改測線上網站：
+
+```sh
+BASE_URL=https://vivre.worksbyaaron.com npm test
+```
+
+推送到 `main` 或開 pull request 時，GitHub Actions 會執行 `npm run verify` 與 `npm audit`。
 
 ## 結構
 
 ```text
 app/
 ├── app.vue                 共用頁面骨架
-├── assets/css/main.css     Tailwind 主題與 Fontsource 字型
+├── assets/css/main.css     Tailwind 主題與共用樣式
 ├── error.vue               404 與錯誤頁
 ├── components/Atom/        按鈕、圖片、標籤、麵包屑、輪播控制鈕
 ├── components/Article/     文章卡、延伸閱讀、設計稿示範文章
@@ -50,10 +56,13 @@ app/
 ├── data/                   文章、首頁、方案與大事記資料
 ├── plugins/reveal.ts       捲動進場動畫指令 v-reveal
 ├── plugins/preload-images.ts 圖片預載指令 v-preload-images
+├── plugins/full-font.client.ts 需要時才載入完整中文字型
 └── pages/                  頁面與檔案路由
-public/                     WebP 圖片、圖示與網站圖示
+modules/subset-fonts.ts     建置時產生字型子集
+public/                     WebP 圖片與 SVG 圖示
+tests/                      Playwright 測試與本機靜態伺服器
 nuxt.config.ts              Nuxt 與 Tailwind Vite 整合
-wrangler.jsonc              Cloudflare Pages 輸出目錄與執行環境
+wrangler.jsonc              Cloudflare Pages 輸出目錄與相容日期
 ```
 
 設計稿內的頁面：`/`、`/about`、`/articles/private-island-camping`、`/login`、`/register`、`/plans`、`/plans/payment` 與 `/plans/payment/completed`。
@@ -70,11 +79,15 @@ wrangler.jsonc              Cloudflare Pages 輸出目錄與執行環境
 
 舊網址 `/article` 會轉址到 `/articles/private-island-camping`。
 
-圖片使用 WebP、響應式來源及明確尺寸；首頁主視覺優先載入，其餘內容圖片延遲載入。頁籤與輪播區塊快捲進畫面時，會先把整組圖片載好，切換時不用再等。Nitro 於建置時預壓縮靜態資源。Noto Serif TC、Newsreader 可變字型與 Libertinus Sans 由 Fontsource 自行託管，依字元載入子集，建置時不依賴 Google Fonts。行動選單使用原生 dialog 處理焦點、Escape 及關閉後的焦點還原。輪播使用 CSS scroll snap，手機可直接滑動。系統設定為減少動態效果時，動畫與自動輪播會停用。
+圖片使用 WebP、響應式來源及明確尺寸；首頁主視覺優先載入，其餘內容圖片延遲載入。頁籤與輪播區塊快捲進畫面時，會先把整組圖片載好，切換時不用再等。首頁下半部的區塊套用 `content-visibility: auto`，接近畫面時才排版。
+
+Noto Serif TC、Newsreader 可變字型與 Libertinus Sans 來自 Fontsource，建置時不依賴 Google Fonts。`modules/subset-fonts.ts` 會掃描 `app/` 裡的文字，只打包用到的字，並依首頁、示範文章、其他頁面與文章內文分檔，改文案後重新建置即可。使用者在搜尋或表單輸入其他字時，才載入完整的 Noto Serif TC。
+
+行動選單使用原生 dialog 處理焦點、Escape 及關閉後的焦點還原。輪播使用 CSS scroll snap，手機可直接滑動。系統設定為減少動態效果時，動畫與自動輪播會停用。
 
 ## 依賴維護
 
-新增或更新套件時，一起提交 `package.json` 與 `package-lock.json`，並執行 `npm run verify`、`npm run generate` 與 `npm audit`。`npm ci` 只透過 `nuxt prepare` 產生型別，沒有本地依賴補丁或修補腳本。`allowScripts` 僅授權鎖檔中的 esbuild 安裝腳本。
+新增或更新套件時，一起提交 `package.json` 與 `package-lock.json`，並執行 `npm run verify` 與 `npm audit`。`npm ci` 只透過 `nuxt prepare` 產生型別，沒有本地依賴補丁或修補腳本。`allowScripts` 僅授權鎖檔中的 esbuild 安裝腳本。
 
 - 保留 TypeScript 5.9：TypeScript 7.1.2 與目前 `vue-tsc` 3.4.5 的整合實測無法啟動，待相容後再升級。
 - 兩項限定父套件版本的 `overrides` 將 `@mapbox/node-pre-gyp` 的 tar 升至 8.2.3、`readdir-glob` 的 minimatch 升至 11.0.28，以修復安全問題。父套件更新後需重新檢查並移除不再需要的覆寫。

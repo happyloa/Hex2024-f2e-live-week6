@@ -24,7 +24,7 @@ const { heading = "h3", hideBadge = false } = defineProps<{
         height="200"
         loading="lazy"
         decoding="async"
-        class="h-[194px] w-full object-cover transition duration-500 group-hover/card:scale-105 md:h-[192px]"
+        class="h-[194px] w-full object-cover transition duration-500 group-hover/card:scale-105 group-hover/card:opacity-70 md:h-[192px]"
       />
     </NuxtLink>
     <component

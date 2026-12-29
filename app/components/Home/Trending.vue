@@ -57,8 +57,12 @@ function onKeydown(event: KeyboardEvent) {
             aria-controls="trending-panel"
             :aria-selected="active === i"
             :tabindex="active === i ? 0 : -1"
-            class="flex h-14 cursor-pointer items-center rounded-sm px-6 text-h5 font-black text-neutral-600 transition duration-300 hover:bg-accent-100"
-            :class="active === i && 'bg-accent-100'"
+            class="flex h-14 cursor-pointer items-center rounded-sm px-6 text-h5 font-black transition duration-300"
+            :class="
+              active === i
+                ? 'bg-accent-100 text-neutral-600'
+                : 'text-neutral-600 hover:text-accent-200'
+            "
             @click="active = i"
           >
             <span aria-hidden="true" class="w-[22px] pl-1 text-left">·</span

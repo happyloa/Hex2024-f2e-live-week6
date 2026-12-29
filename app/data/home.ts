@@ -136,7 +136,7 @@ export const tasteColumns = [
 
 export const proposals = [
   { label: "人氣行程", slug: "family-camping-checklist", image: "projects-1" },
-  // 設計稿的房間照不在素材包裡（projects-2 是瀑布），改用同主題的居家照
+  // 設計稿的房間照不在素材包裡，改用同主題的居家照
   { label: "編輯推薦", slug: "bedroom-makeover", image: "theme-5" },
   {
     label: "編輯推薦",

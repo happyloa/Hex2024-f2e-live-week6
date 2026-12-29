@@ -31,7 +31,7 @@ const billing = ref<Billing>("yearly");
           :class="
             billing === option.id
               ? 'bg-accent-200 text-white'
-              : 'text-neutral-400 hover:bg-accent-100 hover:text-accent-300'
+              : 'text-neutral-400 hover:text-accent-200'
           "
           @click="billing = option.id"
         >

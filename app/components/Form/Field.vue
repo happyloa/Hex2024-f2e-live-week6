@@ -16,9 +16,12 @@ const fieldClass =
 
 <template>
   <div>
-    <label :for="id" class="mb-2 block text-h6 leading-5 font-bold md:mb-3">{{
-      label
-    }}</label>
+    <label
+      :for="id"
+      class="mb-2 block text-h6 leading-5 font-bold transition duration-300 md:mb-3"
+      :class="error && 'text-special-danger'"
+      >{{ label }}</label
+    >
     <textarea
       v-if="type === 'textarea'"
       :id="id"

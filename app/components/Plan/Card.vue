@@ -54,7 +54,7 @@ defineProps<{ plan: Plan; billing: Billing }>();
         :class="i >= plan.features.length && 'md:hidden'"
       >
         <img
-          :src="`/icons/check-square-filled${plan.highlighted ? '-darker' : ''}.webp`"
+          :src="`/icons/check-square-filled${plan.highlighted ? '-darker' : ''}.svg`"
           alt=""
           width="24"
           height="24"

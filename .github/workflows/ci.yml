@@ -1,0 +1,25 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .node-version
+      # package.json 要求 npm 12，Node.js 24 內建的是 npm 11
+      - run: npm install --global npm@12.2.2
+      - run: npm ci
+      # GitHub 的執行環境已內建測試要用的 Chrome
+      - run: npm run verify
+      - run: npm audit

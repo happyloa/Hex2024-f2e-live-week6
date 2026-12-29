@@ -1,7 +1,4 @@
 @import "tailwindcss";
-@import "@fontsource-variable/noto-serif-tc/wght.css";
-@import "@fontsource-variable/newsreader/wght.css";
-@import "@fontsource/libertinus-sans/latin-700.css";
 
 @theme {
   --color-primary-100: #fffdf5;
@@ -52,8 +49,9 @@
   --text-fs-1--line-height: 1.5;
   --text-fs-1--letter-spacing: 0.05em;
   --text-fs-1--font-weight: 600;
-  --font-serif: "Noto Serif TC Variable", serif;
-  --font-newsreader: "Newsreader Variable", serif;
+  /* 字型由 modules/subset-fonts.ts 載入；Subset 沒有的字才用完整字型 */
+  --font-serif: "Noto Serif TC Subset", "Noto Serif TC Variable", serif;
+  --font-newsreader: "Newsreader Variable", var(--font-serif);
   --font-humanist: "Libertinus Sans", sans-serif;
 }
 @layer base {
@@ -109,6 +107,12 @@
       flex-shrink: 0;
       scroll-snap-align: start;
     }
+  }
+
+  /* 接近畫面時才排版；--defer-height 是還沒排版前的預估高度（不含上下內距）。超出區塊的內容會被裁掉 */
+  .defer-render {
+    content-visibility: auto;
+    contain-intrinsic-size: auto var(--defer-height);
   }
 
   /* 設計稿列表前方的「｜」 */

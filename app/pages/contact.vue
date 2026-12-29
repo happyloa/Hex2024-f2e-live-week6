@@ -107,7 +107,10 @@ function reset() {
             class="outline-hidden"
             :aria-describedby="errors.topic ? 'topic-error' : undefined"
           >
-            <legend class="mb-2 text-h6 leading-5 font-bold md:mb-3">
+            <legend
+              class="mb-2 text-h6 leading-5 font-bold transition duration-300 md:mb-3"
+              :class="errors.topic && 'text-special-danger'"
+            >
               主題
             </legend>
             <div class="flex flex-wrap gap-2">

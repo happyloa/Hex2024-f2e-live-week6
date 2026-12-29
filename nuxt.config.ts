@@ -38,8 +38,19 @@ export default defineNuxtConfig({
     },
   },
   css: ["~/assets/css/main.css"],
-  // 舊版文章網址
   routeRules: {
+    // 圖片檔名沒有雜湊，讓瀏覽器先用快取，過期後在背景更新
+    "/images/**": {
+      headers: {
+        "cache-control": "public, max-age=86400, stale-while-revalidate=604800",
+      },
+    },
+    "/icons/**": {
+      headers: {
+        "cache-control": "public, max-age=86400, stale-while-revalidate=604800",
+      },
+    },
+    // 舊版文章網址
     "/article": {
       redirect: { to: "/articles/private-island-camping", statusCode: 301 },
     },
@@ -47,7 +58,16 @@ export default defineNuxtConfig({
   vite: {
     plugins: [tailwindcss()],
   },
+  // 內容都是固定的，建置時先產生所有頁面，由 Cloudflare Pages 直接提供
   nitro: {
-    compressPublicAssets: true,
+    preset: "cloudflare_pages_static",
+    // 預先產生時會優先採用這個目錄的檔案；不指定的話會讀到 .output 裡的舊頁面
+    output: { publicDir: "dist" },
+    prerender: {
+      autoSubfolderIndex: false,
+      failOnError: true,
+      // 爬蟲只會跟著不帶參數的連結走，其餘頁面要列出來
+      routes: ["/", "/member", "/plans/payment", "/plans/payment/completed"],
+    },
   },
 });

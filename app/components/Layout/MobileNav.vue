@@ -69,7 +69,7 @@ onMounted(() => {
       aria-label="關閉導覽選單"
       @click="close"
     >
-      <img src="/icons/x.webp" alt="" width="24" height="24" />
+      <img src="/icons/x.svg" alt="" width="24" height="24" />
     </button>
     <nav aria-label="主要導覽"><slot /></nav>
   </dialog>
