@@ -52,7 +52,7 @@ usePageSeo(article.title, article.excerpt);
         :desktop="[1296, 621]"
         :mobile="[375, 240]"
         eager
-        class="h-[240px] w-full object-cover sm:h-[454px] lg:rounded-sm"
+        class="h-[240px] w-full object-cover sm:h-[454px] lg:rounded-sm xl:object-fill"
       />
     </div>
     <div class="px-3 pt-[54px] pb-[60px] md:pt-20 md:pb-[100px]">
@@ -78,7 +78,7 @@ usePageSeo(article.title, article.excerpt);
           class="relative"
           :class="
             isLocked &&
-            'mb-[30px] max-h-[553px] overflow-hidden md:mb-[50px] md:max-h-[604px]'
+            'mb-8 max-h-[553px] overflow-hidden md:mb-[50px] md:max-h-[604px]'
           "
         >
           <div
@@ -121,10 +121,19 @@ usePageSeo(article.title, article.excerpt);
             本篇為會員專屬文章<span class="max-md:hidden">，</span
             ><br class="md:hidden" />馬上訂閱瀏覽所有內容！
           </p>
-          <AtomButton text="我要訂閱" to="/plans" has-icon />
+          <AtomButton
+            text="我要訂閱"
+            to="/plans"
+            has-icon
+            class="max-md:mb-0!"
+          />
         </div>
       </article>
     </div>
-    <ArticleRelated :articles="related" />
+    <ArticleRelated
+      :articles="related"
+      :first-mobile-title="isDesigned ? article.title : undefined"
+      :crop-first="isDesigned && isLocked"
+    />
   </div>
 </template>

@@ -140,7 +140,9 @@ function onKeydown(event: KeyboardEvent) {
             <h3 class="mb-3 text-h4-sm font-black text-accent-200">
               {{ tab.title }}
             </h3>
-            <ul class="mb-4 flex flex-col gap-2 text-fs-1 text-neutral-500">
+            <ul
+              class="mb-[13px] flex flex-col gap-2 text-fs-1 text-neutral-500"
+            >
               <li v-for="article in tab.articles" :key="article.slug">
                 <NuxtLink
                   :to="articlePath(article.slug)"
@@ -159,7 +161,7 @@ function onKeydown(event: KeyboardEvent) {
               height="157"
               loading="lazy"
               decoding="async"
-              class="mb-[21px] h-[158px] w-full rounded-sm object-cover"
+              class="mb-6 h-[158px] w-full rounded-sm object-cover"
             />
             <ul class="mb-4 flex gap-2.5 text-xs leading-5 tracking-widest">
               <li v-for="tag in tab.tags" :key="tag">

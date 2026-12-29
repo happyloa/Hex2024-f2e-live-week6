@@ -30,6 +30,12 @@ export const DESIGNED_ARTICLE = "private-island-camping";
 
 const desktop = (name: string) => `/images/desktop/${name}.webp`;
 
+/** 精選文章與延伸閱讀的圖片，手機版另有裁切 */
+export const mobileImage = (image: string) =>
+  /\/(home\/articles|article\/read)-/.test(image)
+    ? image.replace("/desktop/", "/mobile/")
+    : undefined;
+
 export const articles: Article[] = [
   {
     slug: DESIGNED_ARTICLE,
@@ -427,7 +433,7 @@ export const articles: Article[] = [
     ],
     topic: "品味設計家",
     date: "2024-01-24",
-    image: desktop("home/theme-5"),
+    image: desktop("home/projects-2"),
     tags: ["居家", "選物"],
   },
   {

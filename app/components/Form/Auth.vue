@@ -99,7 +99,7 @@ const providers = ["Google", "Facebook"];
       <p
         class="flex items-center justify-center gap-3 text-fs-1 text-neutral-600"
       >
-        {{ isRegister ? "已經是會員了？" : "還不是會員？" }}
+        已經是會員了？
         <NuxtLink
           :to="isRegister ? '/login' : '/register'"
           class="group text-accent-200 transition duration-300 hover:text-accent-300"

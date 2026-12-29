@@ -1,12 +1,13 @@
 <script setup lang="ts">
-import { articlePath, type Article } from "~/data/articles";
+import { articlePath, mobileImage, type Article } from "~/data/articles";
 
-defineProps<{ articles: Article[] }>();
-/** 手機版有另外裁切的 read-* 圖 */
-const mobileImage = (image: string) =>
-  image.includes("/article/read-")
-    ? image.replace("/desktop/", "/mobile/")
-    : image;
+defineProps<{
+  articles: Article[];
+  /** 設計稿手機版第一張卡片的標題與桌面版不同 */
+  firstMobileTitle?: string;
+  /** 設計稿上鎖狀態的手機版，第一張圖放大並靠左裁切 */
+  cropFirst?: boolean;
+}>();
 </script>
 
 <template>
@@ -23,7 +24,7 @@ const mobileImage = (image: string) =>
         class="carousel -mr-3 items-start gap-6 sm:mr-0 sm:flex-col sm:items-stretch sm:gap-10 sm:overflow-visible"
       >
         <li
-          v-for="article in articles"
+          v-for="(article, i) in articles"
           :key="article.slug"
           class="w-[325px] max-w-[88vw] sm:w-auto sm:max-w-none"
         >
@@ -34,10 +35,12 @@ const mobileImage = (image: string) =>
               :to="articlePath(article.slug)"
               tabindex="-1"
               aria-hidden="true"
-              class="shrink-0 overflow-hidden rounded-sm sm:w-[196px]"
+              class="shrink-0 overflow-hidden rounded-sm max-sm:h-[200px] sm:w-[196px]"
+              :class="cropFirst && i === 0 && 'max-sm:rounded-r-none'"
             >
               <picture class="block">
                 <source
+                  v-if="mobileImage(article.image)"
                   media="(max-width: 639px)"
                   :srcset="mobileImage(article.image)"
                 />
@@ -49,6 +52,11 @@ const mobileImage = (image: string) =>
                   loading="lazy"
                   decoding="async"
                   class="h-[200px] w-full object-cover transition duration-500 group-hover/card:scale-105 sm:h-[147px]"
+                  :class="
+                    cropFirst &&
+                    i === 0 &&
+                    'max-sm:-mt-[18px] max-sm:h-[234px] max-sm:w-[351px] max-sm:max-w-none'
+                  "
                 />
               </picture>
             </NuxtLink>
@@ -59,7 +67,12 @@ const mobileImage = (image: string) =>
                 <NuxtLink
                   :to="articlePath(article.slug)"
                   class="transition duration-300 hover:text-accent-200"
-                  >{{ article.title }}</NuxtLink
+                  ><template v-if="firstMobileTitle && i === 0"
+                    ><span class="sm:hidden">{{ firstMobileTitle }}</span
+                    ><span class="max-sm:hidden">{{
+                      article.title
+                    }}</span></template
+                  ><template v-else>{{ article.title }}</template></NuxtLink
                 >
               </h3>
               <p

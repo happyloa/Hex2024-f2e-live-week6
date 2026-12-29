@@ -25,7 +25,7 @@ import { promoFeatures } from "~/data/home";
           {{ feature }}
         </li>
       </ul>
-      <AtomButton text="我想了解" to="/plans" class="h-11 md:h-14" />
+      <AtomButton text="我想了解" to="/plans" />
     </div>
     <img
       src="/images/desktop/home/bg-1.webp"

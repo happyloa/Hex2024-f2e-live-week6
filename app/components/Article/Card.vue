@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { articlePath, type Article } from "~/data/articles";
+import { articlePath, mobileImage, type Article } from "~/data/articles";
 
 /** 直式文章卡：首頁精選與文章列表共用 */
 const { heading = "h3", hideBadge = false } = defineProps<{
@@ -17,15 +17,22 @@ const { heading = "h3", hideBadge = false } = defineProps<{
       aria-hidden="true"
       class="mb-6 block overflow-hidden rounded-sm"
     >
-      <img
-        :src="article.image"
-        alt=""
-        width="404"
-        height="200"
-        loading="lazy"
-        decoding="async"
-        class="h-[194px] w-full object-cover transition duration-500 group-hover/card:scale-105 group-hover/card:opacity-70 md:h-[192px]"
-      />
+      <picture>
+        <source
+          v-if="mobileImage(article.image)"
+          media="(max-width: 639px)"
+          :srcset="mobileImage(article.image)"
+        />
+        <img
+          :src="article.image"
+          alt=""
+          width="404"
+          height="200"
+          loading="lazy"
+          decoding="async"
+          class="h-[194px] w-full object-cover transition duration-500 group-hover/card:scale-105 group-hover/card:opacity-70 md:h-[192px]"
+        />
+      </picture>
     </NuxtLink>
     <component
       :is="heading"

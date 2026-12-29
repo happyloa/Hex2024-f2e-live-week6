@@ -81,7 +81,7 @@ const items = proposals.map((item) => ({
               />
             </span>
             <span
-              class="absolute inset-x-0 bottom-0 flex items-center justify-between bg-linear-to-t/srgb from-neutral-500 to-transparent p-3 text-primary-100"
+              class="absolute inset-x-0 bottom-0 flex items-center justify-between bg-linear-to-t/srgb from-neutral-600 to-transparent p-3 text-primary-100"
             >
               <h3>{{ item.article.title }}</h3>
               <AtomArrow

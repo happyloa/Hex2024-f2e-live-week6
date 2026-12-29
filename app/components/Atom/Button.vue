@@ -24,8 +24,9 @@ const {
 const sizes = {
   sm: "h-[46px] px-5 text-h6 font-bold",
   lg: "h-14 px-6 text-h5 font-black",
+  // 手機版外觀高 44px，設計稿的版面佔 46px，差的 2px 留在下方
   responsive:
-    "h-[46px] px-5 text-h6 font-bold md:h-14 md:px-6 md:text-h5 md:font-black",
+    "mb-0.5 h-11 px-5 text-h6 font-bold md:mb-0 md:h-14 md:px-6 md:text-h5 md:font-black",
 };
 const isLink = computed(() => Boolean(to) && !disabled);
 </script>

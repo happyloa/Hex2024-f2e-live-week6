@@ -81,6 +81,8 @@ wrangler.jsonc              Cloudflare Pages 輸出目錄與相容日期
 
 圖片使用 WebP、響應式來源及明確尺寸；首頁主視覺優先載入，其餘內容圖片延遲載入。頁籤與輪播區塊快捲進畫面時，會先把整組圖片載好，切換時不用再等。首頁下半部的區塊套用 `content-visibility: auto`，接近畫面時才排版。
 
+課程素材包沒有的圖片取自 Unsplash：`projects-2.webp` 是 [Timothy Buck 的房間照](https://unsplash.com/photos/psrloDbaZc8)，手機版 `read-1.webp` 是 [露營車照片](https://unsplash.com/photos/TcgASSD5G04)的完整構圖。
+
 Noto Serif TC、Newsreader 可變字型與 Libertinus Sans 來自 Fontsource，建置時不依賴 Google Fonts。`modules/subset-fonts.ts` 會掃描 `app/` 裡的文字，只打包用到的字，並依首頁、示範文章、其他頁面與文章內文分檔，改文案後重新建置即可。使用者在搜尋或表單輸入其他字時，才載入完整的 Noto Serif TC。
 
 行動選單使用原生 dialog 處理焦點、Escape 及關閉後的焦點還原。輪播使用 CSS scroll snap，手機可直接滑動。系統設定為減少動態效果時，動畫與自動輪播會停用。
