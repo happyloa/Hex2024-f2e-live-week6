@@ -11,7 +11,7 @@ defineProps<{
 </script>
 
 <template>
-  <section aria-labelledby="related-title" class="px-3 pb-[35px] md:pb-24">
+  <section aria-labelledby="related-title" class="px-3 pb-[35px] md:pb-[98px]">
     <div class="mx-auto max-w-[856px]">
       <h2
         id="related-title"
@@ -26,7 +26,7 @@ defineProps<{
         <li
           v-for="(article, i) in articles"
           :key="article.slug"
-          class="w-[325px] max-w-[88vw] sm:w-auto sm:max-w-none"
+          class="w-[325px] max-w-[88vw] sm:w-auto sm:max-w-none sm:last:-mt-0.5"
         >
           <article
             class="group/card flex h-full flex-col gap-[15px] border-b border-[#e9ecef] pb-6 sm:flex-row sm:gap-6"

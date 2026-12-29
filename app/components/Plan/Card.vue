@@ -15,13 +15,13 @@ defineProps<{ plan: Plan; billing: Billing }>();
   >
     <header class="mb-9 md:mb-0 md:h-[187px]">
       <h2
-        class="mb-4 text-h6 font-bold md:text-h5 md:font-black"
+        class="mb-4 pl-[0.1em] text-h6 font-bold md:text-h5 md:font-black"
         :class="plan.highlighted && 'text-primary'"
       >
         {{ plan.name }}
       </h2>
       <p
-        class="font-newsreader text-[2rem] leading-[38px] font-bold tracking-widest md:pl-1.5 md:text-[2.5rem] md:leading-[48px]"
+        class="font-newsreader text-[2rem] leading-[38px] font-bold tracking-widest md:relative md:top-px md:pl-1.5 md:text-[2.5rem] md:leading-[48px]"
         :class="plan.highlighted && 'text-accent-200'"
       >
         {{ formatPrice(plan.price[billing]) }}
@@ -44,7 +44,7 @@ defineProps<{ plan: Plan; billing: Billing }>();
       </p>
     </header>
     <ul
-      class="mb-[60px] flex flex-col gap-7 text-left text-h6 font-bold md:gap-6 md:text-h5"
+      class="mb-[60px] flex flex-col gap-7 text-left text-h6 font-bold md:relative md:top-px md:gap-6 md:text-h5"
     >
       <li
         v-for="(feature, i) in [

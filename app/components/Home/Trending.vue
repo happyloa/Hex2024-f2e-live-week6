@@ -30,7 +30,10 @@ function onKeydown(event: KeyboardEvent) {
 </script>
 
 <template>
-  <section aria-labelledby="trending-title" class="px-3 py-12 md:py-20">
+  <section
+    aria-labelledby="trending-title"
+    class="px-3 pt-[49px] pb-[47px] md:py-20"
+  >
     <div class="mx-auto max-w-[1296px]">
       <h2
         id="trending-title"
@@ -175,7 +178,7 @@ function onKeydown(event: KeyboardEvent) {
               :to="tagPath(tab.tags[0]!)"
               :label="tab.title"
               has-icon
-              class="justify-center pt-3.5 pb-1 text-h6"
+              class="justify-center pt-4 pb-1 text-h6"
             />
           </article>
         </li>

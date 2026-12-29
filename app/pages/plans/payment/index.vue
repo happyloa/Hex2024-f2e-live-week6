@@ -72,7 +72,7 @@ const submit = () =>
 const cardClass =
   "rounded-xl border border-primary-300 bg-white p-[23px] md:p-[39px]";
 const amountClass =
-  "font-newsreader text-base leading-5 tracking-widest -mr-[0.1em] md:text-xl md:leading-6";
+  "font-newsreader text-base leading-5 tracking-widest -mr-[0.1em] md:relative md:-top-px md:text-xl md:leading-6";
 </script>
 
 <template>
@@ -247,7 +247,7 @@ const amountClass =
           <p class="flex items-start justify-between gap-3 font-bold">
             <span class="text-h6 text-[#52525b]">總計</span>
             <span
-              class="-mr-[0.1em] font-newsreader text-2xl leading-[29px] tracking-widest text-[#09090b] md:text-[1.75rem] md:leading-[34px]"
+              class="-mr-[0.1em] font-newsreader text-2xl leading-[29px] tracking-widest text-[#09090b] md:relative md:-top-px md:text-[1.75rem] md:leading-[34px]"
               >{{ formatPrice(order.total) }}</span
             >
           </p>

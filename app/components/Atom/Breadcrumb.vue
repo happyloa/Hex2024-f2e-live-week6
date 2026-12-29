@@ -12,7 +12,7 @@ const crumbs = computed<Crumb[]>(() => [{ title: "首頁", to: "/" }, ...items])
 <template>
   <nav
     aria-label="麵包屑"
-    class="text-sm font-medium tracking-wider md:pt-3 md:text-fs-1 md:font-medium"
+    class="text-sm font-medium tracking-wider md:relative md:top-px md:pt-3 md:text-fs-1 md:font-medium"
   >
     <ol
       class="flex flex-wrap gap-x-[5.5px] leading-6 text-neutral-400 md:gap-x-[5px]"

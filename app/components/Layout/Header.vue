@@ -58,7 +58,7 @@ const isArticle = computed(() => route.path.startsWith("/articles/"));
             <AtomButton
               v-bind="accountLink"
               size="sm"
-              class="h-[52px]! px-6! font-semibold!"
+              class="h-[52px]! px-[25px]! font-semibold!"
             />
           </li>
         </ul>
@@ -92,6 +92,6 @@ const isArticle = computed(() => route.path.startsWith("/articles/"));
         >
       </li>
     </ul>
-    <AtomButton v-bind="accountLink" size="sm" />
+    <AtomButton v-bind="accountLink" size="sm" class="px-[21px]!" />
   </LayoutMobileNav>
 </template>

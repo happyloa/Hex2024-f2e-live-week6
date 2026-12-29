@@ -127,12 +127,13 @@ usePageSeo(article.title, article.excerpt);
             text="我要訂閱"
             to="/plans"
             has-icon
-            class="max-md:mb-0!"
+            class="max-md:mb-0! md:px-[25px]!"
           />
         </div>
       </article>
     </div>
     <ArticleRelated
+      :class="!isLocked && 'max-sm:mt-px'"
       :articles="related"
       :first-mobile-title="isDesigned ? article.title : undefined"
       :crop-first="isDesigned && isLocked"

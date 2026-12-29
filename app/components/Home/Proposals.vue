@@ -9,15 +9,15 @@ const items = proposals.map((item) => ({
 </script>
 
 <template>
-  <section class="bg-primary-200 pt-12 pb-[46px] md:py-20">
+  <section class="bg-primary-200 pt-12 pb-[43px] md:py-20">
     <div
-      class="mx-auto flex max-w-[1320px] flex-col gap-[46px] px-3 md:gap-12 xl:flex-row xl:items-center xl:justify-between"
+      class="mx-auto flex max-w-[1320px] flex-col gap-12 px-3 xl:flex-row xl:items-center xl:justify-between"
     >
       <div
         class="flex flex-col items-center text-center xl:items-start xl:text-left"
       >
         <p
-          class="mb-4 text-h6 font-bold text-neutral-400 md:text-h5 md:font-black"
+          class="mb-[15px] text-h6 font-bold text-neutral-400 md:relative md:top-px md:mb-4 md:text-h5 md:font-black"
         >
           今天又不知道要去哪裡了嗎？
         </p>

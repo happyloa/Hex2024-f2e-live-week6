@@ -78,7 +78,7 @@ const values = [
         >
           <div class="flex-1 px-6 md:px-10">
             <h2
-              class="mb-[18px] text-h2-sm font-black text-neutral-600 md:mb-[39px] md:text-h2"
+              class="mt-0.5 mb-4 text-h2-sm font-black text-neutral-600 md:mt-0 md:mb-[39px] md:text-h2"
             >
               風格特色
             </h2>
@@ -103,7 +103,7 @@ const values = [
     </section>
 
     <!-- 大事記 -->
-    <section class="bg-primary-200 px-3 py-10 md:pt-[81px] md:pb-[104px]">
+    <section class="bg-primary-200 px-3 py-10 md:pt-[81px] md:pb-20">
       <div
         class="mx-auto flex max-w-[1296px] flex-col gap-6 md:flex-row md:justify-between md:px-8 xl:pr-[33px]"
       >
@@ -148,7 +148,7 @@ const values = [
     </section>
 
     <!-- 品牌願景 -->
-    <section class="px-3 py-10 md:py-20">
+    <section class="px-3 py-10 md:pt-[104px] md:pb-20">
       <div
         v-reveal
         class="mx-auto max-w-[856px] px-3 text-fs-1 text-neutral-400 md:px-10"

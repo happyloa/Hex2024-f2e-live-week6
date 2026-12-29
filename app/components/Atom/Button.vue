@@ -43,7 +43,12 @@ const isLink = computed(() => Boolean(to) && !disabled);
         : 'bg-neutral-100 text-neutral-400 hover:bg-neutral-200 hover:text-neutral-500 disabled:bg-neutral-100 disabled:text-neutral-300',
     ]"
   >
-    {{ text }}
+    <!-- 設計稿最後一個字後面沒有字距；桌面版文字低 1px -->
+    <span
+      class="-mr-[0.1em]"
+      :class="size !== 'sm' && 'md:relative md:top-px'"
+      >{{ text }}</span
+    >
     <AtomArrow
       v-if="hasIcon"
       class="transition-transform duration-300 group-hover:translate-x-1"

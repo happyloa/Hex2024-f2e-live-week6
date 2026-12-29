@@ -3,7 +3,9 @@ import { promoFeatures } from "~/data/home";
 </script>
 
 <template>
-  <section class="relative overflow-hidden bg-primary-200 px-3 py-12 md:py-20">
+  <section
+    class="relative overflow-hidden bg-primary-200 px-3 pt-[49px] pb-[46px] md:py-20"
+  >
     <div v-reveal class="relative z-10 mx-auto flex flex-col items-center">
       <p
         class="mb-3 text-h6 font-bold text-accent-200 md:mb-5 md:text-h4 md:font-black md:text-primary"

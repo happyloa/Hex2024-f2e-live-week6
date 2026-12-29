@@ -12,7 +12,10 @@ const { index, prev, next } = useCarousel(track, articles.length, {
 </script>
 
 <template>
-  <section aria-labelledby="featured-title" class="px-3 py-12 md:py-20">
+  <section
+    aria-labelledby="featured-title"
+    class="px-3 pt-12 pb-[47px] md:py-20"
+  >
     <div
       class="mx-auto grid max-w-[1296px] gap-x-12 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:grid-cols-[392px_minmax(0,1fr)]"
     >
