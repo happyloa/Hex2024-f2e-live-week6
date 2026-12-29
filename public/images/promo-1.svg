@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="217" height="81" viewBox="0 0 217 81">
+  <defs>
+    <g id="a">
+      <circle cx="40.5" cy="40.5" r="40.5" fill="#feebb9"/>
+      <ellipse cx="29.2" cy="41.7" rx="9" ry="5" transform="rotate(-17 29.2 41.7)" fill="#fbf5e2"/>
+      <circle cx="37" cy="27.2" r="2.7" fill="#231815"/>
+      <circle cx="62.7" cy="22.2" r="2.25" fill="#231815"/>
+      <path d="M47.1 41.6c4.7 3.2 10.8 4.5 14.4-3.1" fill="none" stroke="#331904" stroke-width="1.9" stroke-linecap="round"/>
+    </g>
+    <clipPath id="b"><circle cx="176.5" cy="40.5" r="40.5"/></clipPath>
+  </defs>
+  <use xlink:href="#a"/>
+  <use xlink:href="#a" x="68"/>
+  <use xlink:href="#a" x="136"/>
+  <ellipse cx="214.3" cy="28.9" rx="9" ry="5" transform="rotate(-17 214.3 28.9)" fill="#fbf5e2" clip-path="url(#b)"/>
+</svg>

@@ -23,6 +23,7 @@ import { topicPath, topics } from "~/data/articles";
               alt=""
               :desktop="[306, 200]"
               :mobile="[351, 84]"
+              sizes="(min-width: 1024px) 306px, 50vw"
               class="absolute inset-0 -z-10 size-full object-cover transition duration-500 group-hover:scale-105"
             />
             <span

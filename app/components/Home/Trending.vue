@@ -6,7 +6,10 @@ const tabs = trendingTabs.map((tab) => ({
   ...tab,
   articles: tab.slugs.map(getArticle),
 }));
-const images = tabs.flatMap((tab) => tab.images);
+/** 第一組是直式圖，其他橫式圖填滿 232px 高時會寬到 430px */
+const panelImage = (image: ImageName) =>
+  imageSource(image, image.startsWith("desktop/home/hots") ? "212px" : "430px");
+const images = tabs.flatMap((tab) => tab.images.map(panelImage));
 const active = ref(0);
 const current = computed(() => tabs[active.value]!);
 
@@ -104,7 +107,7 @@ function onKeydown(event: KeyboardEvent) {
                   class="flex-1 overflow-hidden rounded-sm"
                 >
                   <img
-                    :src="image"
+                    v-bind="panelImage(image)"
                     alt=""
                     width="212"
                     height="232"
@@ -155,7 +158,7 @@ function onKeydown(event: KeyboardEvent) {
               </li>
             </ul>
             <img
-              :src="tab.mobileImage"
+              v-bind="imageSource(tab.mobileImage, '295px')"
               alt=""
               width="292"
               height="157"

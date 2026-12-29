@@ -53,10 +53,11 @@ app/
 ├── components/Layout/      導覽、搜尋、行動選單、頁尾
 ├── components/Plan/        方案卡
 ├── composables/            輪播、表單驗證、SEO、會員與訂閱示範狀態
-├── data/                   文章、首頁、方案與大事記資料
+├── data/                   文章、首頁、方案與大事記資料、圖片寬度清單
 ├── plugins/reveal.ts       捲動進場動畫指令 v-reveal
 ├── plugins/preload-images.ts 圖片預載指令 v-preload-images
 ├── plugins/full-font.client.ts 需要時才載入完整中文字型
+├── utils/images.ts         組出圖片的 srcset 與 sizes
 └── pages/                  頁面與檔案路由
 modules/subset-fonts.ts     建置時產生字型子集
 public/                     WebP 圖片與 SVG 圖示
@@ -81,7 +82,9 @@ wrangler.jsonc              Cloudflare Pages 輸出目錄與相容日期
 
 圖片使用 WebP、響應式來源及明確尺寸；首頁主視覺優先載入，其餘內容圖片延遲載入。頁籤與輪播區塊快捲進畫面時，會先把整組圖片載好，切換時不用再等。首頁下半部的區塊套用 `content-visibility: auto`，接近畫面時才排版。
 
-課程素材包沒有的圖片取自 Unsplash：`projects-2.webp` 是 [Timothy Buck 的房間照](https://unsplash.com/photos/psrloDbaZc8)，手機版 `read-1.webp` 是 [露營車照片](https://unsplash.com/photos/TcgASSD5G04)的完整構圖。
+課程素材包的圖片只有 1 倍大小，在高解析螢幕上會模糊。網站改用同一批照片在 Unsplash 的原圖，照素材的範圍重新裁切；找不到原圖的四張（湖畔帳篷、保冷箱、帳篷裡的女子、城市街道）取自設計稿。促銷區的兩張插圖重畫成 SVG。素材包沒有的 `projects-2` 是 [Timothy Buck 的房間照](https://unsplash.com/photos/psrloDbaZc8)，手機版 `read-1` 是 [露營車照片](https://unsplash.com/photos/TcgASSD5G04)的完整構圖。
+
+每張照片有兩到三種寬度，檔名是 `名稱-寬度.webp`，寬度登記在 `app/data/image-widths.json`，由瀏覽器依螢幕挑選。換圖時請一併更新這份清單；同名檔案會在 Cloudflare 快取一天。
 
 Noto Serif TC、Newsreader 可變字型與 Libertinus Sans 來自 Fontsource，建置時不依賴 Google Fonts。`modules/subset-fonts.ts` 會掃描 `app/` 裡的文字，只打包用到的字，並依首頁、示範文章、其他頁面與文章內文分檔，改文案後重新建置即可。使用者在搜尋或表單輸入其他字時，才載入完整的 Noto Serif TC。
 

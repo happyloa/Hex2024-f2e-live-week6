@@ -20,6 +20,7 @@ const values = [
         alt="種滿植物的溫室餐廳"
         :desktop="[1296, 621]"
         :mobile="[375, 240]"
+        sizes="(min-width: 1320px) 1296px, max(100vw, 948px)"
         eager
         class="h-[240px] w-full object-cover sm:h-[454px]"
       />
@@ -45,6 +46,7 @@ const values = [
             alt="窗台上的紅色抱枕、書本與蠟燭"
             :desktop="[636, 390]"
             :mobile="[375, 200]"
+            sizes="(min-width: 1024px) 636px, 100vw"
             class="h-[200px] w-full object-cover sm:h-[390px] lg:w-[49.075%] lg:rounded-lg"
           />
           <div class="flex-1 px-6 md:px-10">
@@ -93,6 +95,7 @@ const values = [
             alt="木桌上的沙拉與白酒"
             :desktop="[636, 390]"
             :mobile="[375, 200]"
+            sizes="(min-width: 1024px) 636px, 100vw"
             class="h-[200px] w-full object-cover sm:h-[390px] lg:w-[49.075%] lg:rounded-lg"
           />
         </article>

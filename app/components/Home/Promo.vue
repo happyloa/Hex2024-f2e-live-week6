@@ -28,7 +28,7 @@ import { promoFeatures } from "~/data/home";
       <AtomButton text="我想了解" to="/plans" />
     </div>
     <img
-      src="/images/desktop/home/bg-1.webp"
+      src="/images/promo-1.svg"
       alt=""
       class="float-soft absolute -bottom-2 left-[calc(50%-636px)] hidden xl:block"
       loading="lazy"
@@ -36,22 +36,14 @@ import { promoFeatures } from "~/data/home";
       height="81"
       decoding="async"
     />
-    <picture>
-      <source
-        media="(max-width: 1023px)"
-        srcset="/images/mobile/home/bg-2.webp"
-        width="160"
-        height="104"
-      />
-      <img
-        src="/images/desktop/home/bg-2.webp"
-        alt=""
-        class="float-soft absolute -right-12 -bottom-2 [--float-delay:-2s] lg:right-12 xl:right-[calc(50%-680px)]"
-        loading="lazy"
-        width="300"
-        height="196"
-        decoding="async"
-      />
-    </picture>
+    <img
+      src="/images/promo-2.svg"
+      alt=""
+      class="float-soft absolute -right-12 -bottom-2 w-40 [--float-delay:-2s] lg:right-12 lg:w-[300px] xl:right-[calc(50%-680px)]"
+      loading="lazy"
+      width="300"
+      height="196"
+      decoding="async"
+    />
   </section>
 </template>

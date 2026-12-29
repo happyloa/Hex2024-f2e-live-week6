@@ -49,10 +49,11 @@ const { prev, next } = useCarousel(track, columns.length);
             </h3>
             <div class="mb-6 overflow-hidden rounded-sm md:mb-9">
               <AtomPicture
-                :name="`home/${column.image}`"
+                :name="column.image"
                 :alt="column.alt"
                 :desktop="[392, 232]"
                 :mobile="[351, 192]"
+                sizes="(min-width: 1280px) 416px, 50vw"
                 class="h-[194px] w-full object-cover transition duration-500 group-hover/card:scale-105"
               />
             </div>

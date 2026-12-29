@@ -42,10 +42,11 @@ defineProps<{
                 <source
                   v-if="mobileImage(article.image)"
                   media="(max-width: 639px)"
-                  :srcset="mobileImage(article.image)"
+                  :srcset="imageSrcset(mobileImage(article.image)!)"
+                  sizes="351px"
                 />
                 <img
-                  :src="article.image"
+                  v-bind="imageSource(article.image, '300px')"
                   alt=""
                   width="196"
                   height="147"

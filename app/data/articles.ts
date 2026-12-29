@@ -1,3 +1,5 @@
+import type { ImageName } from "~/utils/images";
+
 export const topics = [
   { name: "城市漫遊者", image: "theme-1" },
   { name: "秘境尋蹤人", image: "theme-3" },
@@ -20,7 +22,7 @@ export interface Article {
   topic: Topic;
   /** ISO 日期 */
   date: string;
-  image: string;
+  image: ImageName;
   tags: string[];
   membersOnly?: boolean;
 }
@@ -28,12 +30,10 @@ export interface Article {
 /** 設計稿唯一有完整內頁的文章 */
 export const DESIGNED_ARTICLE = "private-island-camping";
 
-const desktop = (name: string) => `/images/desktop/${name}.webp`;
-
 /** 精選文章與延伸閱讀的圖片，手機版另有裁切 */
-export const mobileImage = (image: string) =>
+export const mobileImage = (image: ImageName) =>
   /\/(home\/articles|article\/read)-/.test(image)
-    ? image.replace("/desktop/", "/mobile/")
+    ? (image.replace("desktop/", "mobile/") as ImageName)
     : undefined;
 
 export const articles: Article[] = [
@@ -45,7 +45,7 @@ export const articles: Article[] = [
     body: [],
     topic: "秘境尋蹤人",
     date: "2024-05-01",
-    image: desktop("home/articles-1"),
+    image: "desktop/home/articles-1",
     tags: ["秘境尋蹤", "露營點", "山人"],
     membersOnly: true,
   },
@@ -61,7 +61,7 @@ export const articles: Article[] = [
     ],
     topic: "美食探險記",
     date: "2024-04-28",
-    image: desktop("home/articles-2"),
+    image: "desktop/home/articles-2",
     tags: ["餐桌", "主廚", "米其林"],
     membersOnly: true,
   },
@@ -77,7 +77,7 @@ export const articles: Article[] = [
     ],
     topic: "慢活生活行",
     date: "2024-04-26",
-    image: desktop("article/read-1"),
+    image: "desktop/article/read-1",
     tags: ["戶外", "露營控", "凹豆"],
   },
   {
@@ -92,7 +92,7 @@ export const articles: Article[] = [
     ],
     topic: "城市漫遊者",
     date: "2024-04-22",
-    image: desktop("article/read-2"),
+    image: "desktop/article/read-2",
     tags: ["戶外", "露營控", "凹豆"],
   },
   {
@@ -107,7 +107,7 @@ export const articles: Article[] = [
     ],
     topic: "慢活生活行",
     date: "2024-04-18",
-    image: desktop("article/read-3"),
+    image: "desktop/article/read-3",
     tags: ["戶外", "露營控", "凹豆"],
   },
   {
@@ -122,7 +122,7 @@ export const articles: Article[] = [
     ],
     topic: "城市漫遊者",
     date: "2024-04-15",
-    image: desktop("home/hots-1"),
+    image: "desktop/home/hots-1",
     tags: ["夜貓行程", "barhopping", "全台酒吧"],
   },
   {
@@ -137,7 +137,7 @@ export const articles: Article[] = [
     ],
     topic: "城市漫遊者",
     date: "2024-04-30",
-    image: desktop("home/hots-2"),
+    image: "desktop/home/hots-2",
     tags: ["夜貓行程", "barhopping", "全台酒吧"],
   },
   {
@@ -152,7 +152,7 @@ export const articles: Article[] = [
     ],
     topic: "工藝匠心賞",
     date: "2024-04-12",
-    image: desktop("home/hots-3"),
+    image: "desktop/home/hots-3",
     tags: ["夜貓行程", "barhopping", "全台酒吧"],
     membersOnly: true,
   },
@@ -167,7 +167,7 @@ export const articles: Article[] = [
     ],
     topic: "美食探險記",
     date: "2024-04-10",
-    image: "/images/mobile/home/hots-3.webp",
+    image: "mobile/home/hots-3",
     tags: ["雞白湯", "拉麵", "台北美食"],
   },
   {
@@ -181,7 +181,7 @@ export const articles: Article[] = [
     ],
     topic: "美食探險記",
     date: "2024-04-06",
-    image: "/images/mobile/home/hots-3.webp",
+    image: "mobile/home/hots-3",
     tags: ["雞白湯", "拉麵", "台北美食"],
   },
   {
@@ -195,7 +195,7 @@ export const articles: Article[] = [
     ],
     topic: "美食探險記",
     date: "2024-04-02",
-    image: "/images/mobile/home/hots-3.webp",
+    image: "mobile/home/hots-3",
     tags: ["雞白湯", "拉麵", "台北美食"],
   },
   {
@@ -209,7 +209,7 @@ export const articles: Article[] = [
     ],
     topic: "秘境尋蹤人",
     date: "2024-03-29",
-    image: "/images/mobile/home/hots-4.webp",
+    image: "mobile/home/hots-4",
     tags: ["熱帶國家", "海邊", "無敵海景"],
   },
   {
@@ -223,7 +223,7 @@ export const articles: Article[] = [
     ],
     topic: "慢活生活行",
     date: "2024-03-25",
-    image: desktop("home/projects-4"),
+    image: "desktop/home/projects-4",
     tags: ["熱帶國家", "海邊", "無敵海景"],
   },
   {
@@ -237,7 +237,7 @@ export const articles: Article[] = [
     ],
     topic: "秘境尋蹤人",
     date: "2024-03-20",
-    image: "/images/mobile/home/hots-4.webp",
+    image: "mobile/home/hots-4",
     tags: ["熱帶國家", "海邊", "無敵海景"],
   },
   {
@@ -251,7 +251,7 @@ export const articles: Article[] = [
     ],
     topic: "時尚先鋒派",
     date: "2024-03-16",
-    image: "/images/mobile/home/hots-5.webp",
+    image: "mobile/home/hots-5",
     tags: ["說走就走", "出國玩", "東亞"],
   },
   {
@@ -265,7 +265,7 @@ export const articles: Article[] = [
     ],
     topic: "城市漫遊者",
     date: "2024-03-12",
-    image: "/images/mobile/home/hots-5.webp",
+    image: "mobile/home/hots-5",
     tags: ["說走就走", "出國玩", "東亞"],
   },
   {
@@ -279,7 +279,7 @@ export const articles: Article[] = [
     ],
     topic: "慢活生活行",
     date: "2024-03-08",
-    image: "/images/mobile/home/hots-5.webp",
+    image: "mobile/home/hots-5",
     tags: ["說走就走", "出國玩", "東亞"],
   },
   {
@@ -293,7 +293,7 @@ export const articles: Article[] = [
     ],
     topic: "美食探險記",
     date: "2024-03-05",
-    image: desktop("home/life-1"),
+    image: "desktop/home/life-1",
     tags: ["餐桌", "主廚", "米其林"],
   },
   {
@@ -307,7 +307,7 @@ export const articles: Article[] = [
     ],
     topic: "美食探險記",
     date: "2024-03-01",
-    image: desktop("home/life-1"),
+    image: "desktop/home/life-1",
     tags: ["餐桌", "旅行味道"],
   },
   {
@@ -321,7 +321,7 @@ export const articles: Article[] = [
     ],
     topic: "工藝匠心賞",
     date: "2024-02-26",
-    image: desktop("home/life-1"),
+    image: "desktop/home/life-1",
     tags: ["餐桌", "旅行味道"],
   },
   {
@@ -335,7 +335,7 @@ export const articles: Article[] = [
     ],
     topic: "時尚先鋒派",
     date: "2024-02-22",
-    image: desktop("home/life-2"),
+    image: "desktop/home/life-2",
     tags: ["看展", "時裝"],
   },
   {
@@ -349,7 +349,7 @@ export const articles: Article[] = [
     ],
     topic: "美學建築誌",
     date: "2024-02-18",
-    image: desktop("home/life-2"),
+    image: "desktop/home/life-2",
     tags: ["看展", "攝影"],
   },
   {
@@ -363,7 +363,7 @@ export const articles: Article[] = [
     ],
     topic: "美學建築誌",
     date: "2024-02-14",
-    image: desktop("home/life-2"),
+    image: "desktop/home/life-2",
     tags: ["看展", "文藝復興"],
   },
   {
@@ -377,7 +377,7 @@ export const articles: Article[] = [
     ],
     topic: "秘境尋蹤人",
     date: "2024-02-10",
-    image: desktop("home/life-3"),
+    image: "desktop/home/life-3",
     tags: ["出國玩", "健行"],
   },
   {
@@ -391,7 +391,7 @@ export const articles: Article[] = [
     ],
     topic: "品味設計家",
     date: "2024-02-06",
-    image: desktop("home/life-3"),
+    image: "desktop/home/life-3",
     tags: ["出國玩", "東亞", "選物"],
   },
   {
@@ -405,7 +405,7 @@ export const articles: Article[] = [
     ],
     topic: "工藝匠心賞",
     date: "2024-02-02",
-    image: desktop("home/life-3"),
+    image: "desktop/home/life-3",
     tags: ["出國玩", "選物"],
   },
   {
@@ -419,7 +419,7 @@ export const articles: Article[] = [
     ],
     topic: "慢活生活行",
     date: "2024-01-28",
-    image: desktop("home/projects-1"),
+    image: "desktop/home/projects-1",
     tags: ["戶外", "露營控", "親子"],
   },
   {
@@ -433,7 +433,7 @@ export const articles: Article[] = [
     ],
     topic: "品味設計家",
     date: "2024-01-24",
-    image: desktop("home/projects-2"),
+    image: "desktop/home/projects-2",
     tags: ["居家", "選物"],
   },
   {
@@ -447,7 +447,7 @@ export const articles: Article[] = [
     ],
     topic: "秘境尋蹤人",
     date: "2024-01-20",
-    image: desktop("home/projects-3"),
+    image: "desktop/home/projects-3",
     tags: ["戶外", "健行"],
   },
   {
@@ -461,7 +461,7 @@ export const articles: Article[] = [
     ],
     topic: "慢活生活行",
     date: "2024-01-16",
-    image: desktop("home/projects-4"),
+    image: "desktop/home/projects-4",
     tags: ["海邊", "無敵海景", "親子"],
   },
 ];

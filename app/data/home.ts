@@ -1,5 +1,7 @@
 /** 首頁各區塊的內容；文章一律以 slug 指向 data/articles.ts */
 
+import type { ImageName } from "~/utils/images";
+
 export const featuredSlugs = [
   "private-island-camping",
   "michelin-secret-craft",
@@ -20,13 +22,10 @@ export const promoFeatures = [
 export interface TrendingTab {
   title: string;
   slugs: string[];
-  images: string[];
-  mobileImage: string;
+  images: ImageName[];
+  mobileImage: ImageName;
   tags: string[];
 }
-
-const desktop = (name: string) => `/images/desktop/${name}.webp`;
-const mobile = (name: string) => `/images/mobile/${name}.webp`;
 
 export const trendingTabs: TrendingTab[] = [
   {
@@ -36,8 +35,13 @@ export const trendingTabs: TrendingTab[] = [
       "guest-bartending-may",
       "tainan-old-house-liquor",
     ],
-    images: ["1", "2", "3", "4"].map((n) => desktop(`home/hots-${n}`)),
-    mobileImage: mobile("home/hots-1"),
+    images: [
+      "desktop/home/hots-1",
+      "desktop/home/hots-2",
+      "desktop/home/hots-3",
+      "desktop/home/hots-4",
+    ],
+    mobileImage: "mobile/home/hots-1",
     tags: ["夜貓行程", "barhopping", "全台酒吧"],
   },
   {
@@ -48,12 +52,12 @@ export const trendingTabs: TrendingTab[] = [
       "late-night-ramen",
     ],
     images: [
-      mobile("home/hots-3"),
-      desktop("home/articles-2"),
-      desktop("home/life-1"),
-      desktop("home/theme-8"),
+      "mobile/home/hots-3",
+      "desktop/home/articles-2",
+      "desktop/home/life-1",
+      "desktop/home/theme-8",
     ],
-    mobileImage: mobile("home/hots-3"),
+    mobileImage: "mobile/home/hots-3",
     tags: ["雞白湯", "拉麵", "台北美食"],
   },
   {
@@ -64,36 +68,36 @@ export const trendingTabs: TrendingTab[] = [
       "cebu-diving-beginner",
     ],
     images: [
-      mobile("home/hots-4"),
-      desktop("home/projects-4"),
-      desktop("article/content-1"),
-      desktop("article/read-2"),
+      "mobile/home/hots-4",
+      "desktop/home/projects-4",
+      "desktop/article/content-1",
+      "desktop/article/read-2",
     ],
-    mobileImage: mobile("home/hots-4"),
+    mobileImage: "mobile/home/hots-4",
     tags: ["熱帶國家", "海邊", "無敵海景"],
   },
   {
     title: "短天數出國推薦",
     slugs: ["tokyo-72-hours", "bangkok-48-hours", "tokyo-sakura-weekend"],
     images: [
-      mobile("home/hots-5"),
-      desktop("home/life-3"),
-      desktop("home/banner"),
-      desktop("home/theme-1"),
+      "mobile/home/hots-5",
+      "desktop/home/life-3",
+      "desktop/home/banner",
+      "desktop/home/theme-1",
     ],
-    mobileImage: mobile("home/hots-5"),
+    mobileImage: "mobile/home/hots-5",
     tags: ["說走就走", "出國玩", "東亞"],
   },
   {
     title: "週末露營趣",
     slugs: ["weekend-camping", "urban-camping", "camping-with-pets"],
     images: [
-      mobile("home/hots-2"),
-      desktop("home/articles-1"),
-      desktop("article/read-3"),
-      desktop("article/content-4"),
+      "mobile/home/hots-2",
+      "desktop/home/articles-1",
+      "desktop/article/read-3",
+      "desktop/article/content-4",
     ],
-    mobileImage: mobile("home/hots-2"),
+    mobileImage: "mobile/home/hots-2",
     tags: ["戶外", "露營控", "凹豆"],
   },
 ];
@@ -101,7 +105,7 @@ export const trendingTabs: TrendingTab[] = [
 export const tasteColumns = [
   {
     title: "食",
-    image: "life-1",
+    image: "home/life-1",
     alt: "淋上糖漿的水果鬆餅",
     tag: "餐桌",
     slugs: [
@@ -112,7 +116,7 @@ export const tasteColumns = [
   },
   {
     title: "藝",
-    image: "life-2",
+    image: "home/life-2",
     alt: "掛著畫作的白色展間",
     tag: "看展",
     slugs: [
@@ -123,7 +127,7 @@ export const tasteColumns = [
   },
   {
     title: "旅",
-    image: "life-3",
+    image: "home/life-3",
     alt: "夕陽下的古塔與城市",
     tag: "出國玩",
     slugs: [
@@ -132,15 +136,27 @@ export const tasteColumns = [
       "eastern-europe-night-market",
     ],
   },
-];
+] as const;
 
 export const proposals = [
-  { label: "人氣行程", slug: "family-camping-checklist", image: "projects-1" },
-  { label: "編輯推薦", slug: "bedroom-makeover", image: "projects-2" },
+  {
+    label: "人氣行程",
+    slug: "family-camping-checklist",
+    image: "desktop/home/projects-1",
+  },
+  {
+    label: "編輯推薦",
+    slug: "bedroom-makeover",
+    image: "desktop/home/projects-2",
+  },
   {
     label: "編輯推薦",
     slug: "mountain-girl-hiking-notes",
-    image: "projects-3",
+    image: "desktop/home/projects-3",
   },
-  { label: "熱門文章", slug: "family-seaside-spots", image: "projects-4" },
-];
+  {
+    label: "熱門文章",
+    slug: "family-seaside-spots",
+    image: "desktop/home/projects-4",
+  },
+] as const;

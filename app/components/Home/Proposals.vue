@@ -68,7 +68,7 @@ const items = proposals.map((item) => ({
             </span>
             <span class="relative block size-full overflow-hidden rounded-t">
               <img
-                :src="`/images/desktop/home/${item.image}.webp`"
+                v-bind="imageSource(item.image, '306px')"
                 alt=""
                 width="306"
                 height="236"

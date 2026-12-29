@@ -49,10 +49,10 @@ usePageSeo(article.title, article.excerpt);
       <AtomPicture
         name="article/banner"
         alt="山坡草地上的兩頂帳篷，遠方是湖泊"
-        :desktop="[1296, 621]"
+        :desktop="[1296, 454]"
         :mobile="[375, 240]"
         eager
-        class="h-[240px] w-full object-cover sm:h-[454px] lg:rounded-sm xl:object-fill"
+        class="h-[240px] w-full object-cover sm:h-[454px] lg:rounded-sm"
       />
     </div>
     <div class="px-3 pt-[54px] pb-[60px] md:pt-20 md:pb-[100px]">
@@ -90,7 +90,9 @@ usePageSeo(article.title, article.excerpt);
             <template v-else>
               <p class="text-neutral-400">{{ article.excerpt }}</p>
               <img
-                :src="article.image"
+                v-bind="
+                  imageSource(article.image, '(min-width: 640px) 404px, 100vw')
+                "
                 alt=""
                 width="404"
                 height="232"

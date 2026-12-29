@@ -7,6 +7,9 @@ const { heading = "h3", hideBadge = false } = defineProps<{
   heading?: "h2" | "h3";
   hideBadge?: boolean;
 }>();
+
+/** 卡片在手機幾乎滿版，平板兩欄 */
+const sizes = "(min-width: 1280px) 404px, (min-width: 640px) 50vw, 100vw";
 </script>
 
 <template>
@@ -21,10 +24,11 @@ const { heading = "h3", hideBadge = false } = defineProps<{
         <source
           v-if="mobileImage(article.image)"
           media="(max-width: 639px)"
-          :srcset="mobileImage(article.image)"
+          :srcset="imageSrcset(mobileImage(article.image)!)"
+          sizes="100vw"
         />
         <img
-          :src="article.image"
+          v-bind="imageSource(article.image, sizes)"
           alt=""
           width="404"
           height="200"
