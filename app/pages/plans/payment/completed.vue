@@ -14,9 +14,11 @@ const order = computed(() =>
 </script>
 
 <template>
-  <section class="mx-auto max-w-[660px] px-3 py-[60px] md:py-[100px]">
+  <section
+    class="mx-auto max-w-[660px] px-3 pt-[60px] pb-[58px] md:pt-[100px] md:pb-[98px]"
+  >
     <h1
-      class="mb-6 flex items-center justify-center gap-3 text-h1-sm font-black text-accent-200 md:mb-10 md:gap-5 md:text-h1"
+      class="mb-6 flex items-center justify-center gap-3 text-h1-sm font-black text-accent-200 md:mb-10 md:gap-5 md:pl-[7px] md:text-h1"
     >
       <svg
         aria-hidden="true"
@@ -48,7 +50,7 @@ const order = computed(() =>
             {{ order.plan.name }}方案
           </h3>
           <span
-            class="font-newsreader text-base leading-5 font-bold tracking-widest md:text-xl md:leading-6"
+            class="-mr-[0.1em] font-newsreader text-base leading-5 font-bold tracking-widest md:text-xl md:leading-6"
             >{{ formatPrice(order.total) }}</span
           >
         </div>
@@ -60,13 +62,17 @@ const order = computed(() =>
         >
           <div>
             <dt class="text-h6 leading-5 text-neutral-300">開始日</dt>
-            <dd class="relative -top-0.5 font-newsreader tracking-widest">
+            <dd
+              class="relative -top-0.5 -mr-[0.1em] font-newsreader tracking-widest"
+            >
               {{ order.startDate }}
             </dd>
           </div>
           <div>
             <dt class="text-h6 leading-5 text-neutral-300">終止日</dt>
-            <dd class="relative -top-0.5 font-newsreader tracking-widest">
+            <dd
+              class="relative -top-0.5 -mr-[0.1em] font-newsreader tracking-widest"
+            >
               {{ order.endDate }}
             </dd>
           </div>

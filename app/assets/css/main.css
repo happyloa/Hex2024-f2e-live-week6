@@ -50,6 +50,7 @@
   --text-fs-1: 1rem;
   --text-fs-1--line-height: 1.5;
   --text-fs-1--letter-spacing: 0.05em;
+  --text-fs-1--font-weight: 600;
   --font-serif: "Noto Serif TC Variable", serif;
   --font-newsreader: "Newsreader Variable", serif;
 }

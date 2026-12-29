@@ -8,6 +8,8 @@ export interface Plan {
   /** 劃掉的原價 */
   originalPrice?: Record<Billing, number>;
   features: string[];
+  /** 只有手機版設計稿列出的項目 */
+  mobileFeatures?: string[];
   highlighted?: boolean;
 }
 
@@ -30,6 +32,7 @@ export const plans: [Plan, ...Plan[]] = [
     name: "玩咖型",
     price: { yearly: 159, monthly: 199 },
     features: [...baseFeatures, "年度精選禮物"],
+    mobileFeatures: ["24/7 優先客戶服務"],
   },
   {
     id: "family",

@@ -10,7 +10,7 @@ defineProps<{ plan: Plan; billing: Billing }>();
     :class="
       plan.highlighted
         ? 'text-neutral-500 outline-2 -outline-offset-2 outline-accent-200'
-        : 'text-neutral-400 outline-1 -outline-offset-1 outline-primary-300'
+        : 'text-neutral-400 outline-1 -outline-offset-1 outline-primary-300 max-md:text-[#52525b]'
     "
   >
     <header class="mb-9 md:mb-0 md:h-[187px]">
@@ -21,13 +21,15 @@ defineProps<{ plan: Plan; billing: Billing }>();
         {{ plan.name }}
       </h2>
       <p
-        class="font-newsreader text-[2rem] leading-[38px] font-bold tracking-widest md:text-[2.5rem] md:leading-[48px]"
+        class="font-newsreader text-[2rem] leading-[38px] font-bold tracking-widest md:pl-1.5 md:text-[2.5rem] md:leading-[48px]"
         :class="plan.highlighted && 'text-accent-200'"
       >
         {{ formatPrice(plan.price[billing]) }}
         <span
-          class="font-serif text-h5 font-black md:text-h4"
-          :class="plan.highlighted && 'text-neutral-300'"
+          class="ml-1 font-serif text-h5 font-black md:ml-0 md:text-h4"
+          :class="
+            plan.highlighted ? 'text-neutral-300' : 'max-md:text-[#a1a1aa]'
+          "
           >/ 月</span
         >
       </p>
@@ -43,9 +45,13 @@ defineProps<{ plan: Plan; billing: Billing }>();
       class="mb-[60px] flex flex-col gap-7 text-left text-h6 font-bold md:gap-6 md:text-h5"
     >
       <li
-        v-for="feature in plan.features"
+        v-for="(feature, i) in [
+          ...plan.features,
+          ...(plan.mobileFeatures ?? []),
+        ]"
         :key="feature"
         class="flex items-center gap-2 leading-5 md:leading-6"
+        :class="i >= plan.features.length && 'md:hidden'"
       >
         <img
           :src="`/icons/check-square-filled${plan.highlighted ? '-darker' : ''}.webp`"

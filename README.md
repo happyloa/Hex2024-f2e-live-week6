@@ -49,6 +49,7 @@ app/
 ├── composables/            輪播、表單驗證、SEO、會員與訂閱示範狀態
 ├── data/                   文章、首頁、方案與大事記資料
 ├── plugins/reveal.ts       捲動進場動畫指令 v-reveal
+├── plugins/preload-images.ts 圖片預載指令 v-preload-images
 └── pages/                  頁面與檔案路由
 public/                     WebP 圖片、圖示與網站圖示
 nuxt.config.ts              Nuxt 與 Tailwind Vite 整合
@@ -69,7 +70,7 @@ wrangler.jsonc              Cloudflare Pages 輸出目錄與執行環境
 
 舊網址 `/article` 會轉址到 `/articles/private-island-camping`。
 
-圖片使用 WebP、響應式來源及明確尺寸；首頁主視覺優先載入，其餘內容圖片延遲載入。Nitro 於建置時預壓縮靜態資源。Noto Serif TC 與 Newsreader 可變字型由 Fontsource 自行託管，依字元載入子集，建置時不依賴 Google Fonts。行動選單使用原生 dialog 處理焦點、Escape 及關閉後的焦點還原。輪播使用 CSS scroll snap，手機可直接滑動。系統設定為減少動態效果時，動畫與自動輪播會停用。
+圖片使用 WebP、響應式來源及明確尺寸；首頁主視覺優先載入，其餘內容圖片延遲載入。頁籤與輪播區塊快捲進畫面時，會先把整組圖片載好，切換時不用再等。Nitro 於建置時預壓縮靜態資源。Noto Serif TC 與 Newsreader 可變字型由 Fontsource 自行託管，依字元載入子集，建置時不依賴 Google Fonts。行動選單使用原生 dialog 處理焦點、Escape 及關閉後的焦點還原。輪播使用 CSS scroll snap，手機可直接滑動。系統設定為減少動態效果時，動畫與自動輪播會停用。
 
 ## 依賴維護
 

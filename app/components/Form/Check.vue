@@ -10,7 +10,7 @@ const model = defineModel<boolean>({ required: true });
 <template>
   <label
     :for="id"
-    class="flex w-fit cursor-pointer items-center text-fs-1 text-neutral-600"
+    class="flex w-fit cursor-pointer items-center text-fs-1 font-normal text-neutral-500"
   >
     <span class="grid place-items-center p-2">
       <input

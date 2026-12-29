@@ -6,7 +6,7 @@ const billing = ref<Billing>("yearly");
 </script>
 
 <template>
-  <section class="px-3 pt-[30px] pb-[60px] md:py-[100px]">
+  <section class="px-3 pt-[30px] pb-[57px] md:py-[100px]">
     <div class="mx-auto max-w-[1296px]">
       <AtomBreadcrumb
         :items="[{ title: '訂閱方案' }]"
@@ -20,7 +20,7 @@ const billing = ref<Billing>("yearly");
       <div
         role="group"
         aria-label="繳費方式"
-        class="mx-auto mb-6 flex max-w-[416px] text-h6 md:mb-[38px] md:gap-6"
+        class="mx-auto mb-6 flex max-w-[416px] text-h6 font-bold md:mb-[38px] md:gap-6"
       >
         <button
           v-for="option in billingOptions"

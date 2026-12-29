@@ -33,7 +33,8 @@ const providers = ["Google", "Facebook"];
       >
         {{ action }}
       </h1>
-      <div class="mb-6 flex flex-col gap-4 md:mb-10">
+      <!-- 設計稿桌面版的欄位與按鈕比分隔線窄 14px -->
+      <div class="mb-6 flex flex-col gap-4 md:mr-3.5 md:mb-10">
         <FormField
           id="account"
           v-model="form.account"
@@ -67,19 +68,21 @@ const providers = ["Google", "Facebook"];
         :text="`立即${action}`"
         has-icon
         size="sm"
-        class="mb-6 w-full md:mb-10"
+        class="w-full md:mb-10 md:w-[calc(100%-14px)]"
+        :class="isRegister ? 'mb-6' : 'mb-[22px]'"
       />
       <p
-        class="mb-6 flex items-center gap-3 text-fs-1 leading-[22px] text-neutral-300 before:h-px before:flex-1 before:bg-neutral-200 after:h-px after:flex-1 after:bg-neutral-200 md:mb-10"
+        class="flex items-center gap-3 text-fs-1 leading-[22px] font-normal text-neutral-300 before:h-px before:flex-1 before:bg-neutral-200 after:h-px after:flex-1 after:bg-neutral-200 md:mb-10"
+        :class="isRegister ? 'mb-6' : 'mb-[22px]'"
       >
         或以其他方式{{ action }}
       </p>
-      <div class="mb-6 flex flex-col gap-2 md:mb-10">
+      <div class="mb-6 flex flex-col gap-2 md:mr-3.5 md:mb-10">
         <button
           v-for="provider in providers"
           :key="provider"
           type="button"
-          class="flex h-11 cursor-pointer items-center justify-center gap-3 rounded-full bg-neutral-100 text-h6 font-bold whitespace-nowrap transition duration-300 hover:bg-neutral-200 active:scale-[0.98]"
+          class="flex h-11 cursor-pointer items-center justify-center gap-3 rounded-full bg-neutral-100 text-h6 font-bold whitespace-nowrap text-[#52525b] transition duration-300 hover:bg-neutral-200 active:scale-[0.98]"
           @click="enter(`${provider} 會員`)"
         >
           <img
@@ -91,7 +94,9 @@ const providers = ["Google", "Facebook"];
           使用 {{ provider }} {{ action }}
         </button>
       </div>
-      <p class="flex items-center justify-center gap-3 text-fs-1">
+      <p
+        class="flex items-center justify-center gap-3 text-fs-1 text-neutral-600"
+      >
         {{ isRegister ? "已經是會員了？" : "還不是會員？" }}
         <NuxtLink
           :to="isRegister ? '/login' : '/register'"

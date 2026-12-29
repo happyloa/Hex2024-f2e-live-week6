@@ -28,7 +28,7 @@ function search() {
       type="search"
       name="q"
       placeholder="搜尋文章"
-      class="search-input h-[46px] w-full rounded-full border border-neutral-200 bg-white pr-14 pl-5 text-fs-1 text-neutral-500 outline-1 outline-transparent transition duration-300 placeholder:text-neutral-300 hover:border-neutral-300 focus:border-accent-200 focus:outline-accent-200 lg:h-12 lg:w-[276px]"
+      class="search-input h-[46px] w-full rounded-full border border-neutral-200 bg-white pr-14 pl-5 text-fs-1 font-normal text-neutral-500 outline-1 outline-transparent transition duration-300 placeholder:text-neutral-300 hover:border-neutral-300 focus:border-accent-200 focus:outline-accent-200 lg:h-12 lg:w-[276px]"
     />
     <button
       type="submit"

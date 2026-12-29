@@ -17,10 +17,15 @@ const accountLink = computed(() =>
 );
 /** 內頁大圖直接接在導覽列下方，設計稿沒有分隔線 */
 const hasBanner = computed(() => Boolean(route.meta.banner));
+/** 文章內頁的手機版導覽列在設計稿是白底 */
+const isArticle = computed(() => route.path.startsWith("/articles/"));
 </script>
 
 <template>
-  <header class="sticky top-0 z-40 bg-primary-100/90 backdrop-blur-sm">
+  <header
+    class="sticky top-0 z-40 bg-primary-100/90 backdrop-blur-sm"
+    :class="isArticle && 'max-lg:bg-white/90'"
+  >
     <div
       class="mx-auto flex h-[60px] max-w-[1320px] items-center justify-between px-3 lg:h-[124px]"
     >
@@ -58,7 +63,7 @@ const hasBanner = computed(() => Boolean(route.meta.banner));
             <AtomButton
               v-bind="accountLink"
               size="sm"
-              class="h-[52px]! px-6!"
+              class="h-[52px]! px-6! font-semibold!"
             />
           </li>
         </ul>

@@ -31,6 +31,7 @@ const { prev, next } = useCarousel(track, columns.length);
       </div>
       <ul
         ref="track"
+        v-preload-images
         class="carousel flex-col gap-6 overflow-visible md:flex-row md:overflow-x-auto"
       >
         <li

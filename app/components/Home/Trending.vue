@@ -6,6 +6,7 @@ const tabs = trendingTabs.map((tab) => ({
   ...tab,
   articles: tab.slugs.map(getArticle),
 }));
+const images = tabs.flatMap((tab) => tab.images);
 const active = ref(0);
 const current = computed(() => tabs[active.value]!);
 
@@ -36,7 +37,10 @@ function onKeydown(event: KeyboardEvent) {
       </h2>
 
       <!-- 桌面版：頁籤 -->
-      <div class="hidden grid-cols-[306px_minmax(0,1fr)] gap-6 xl:grid">
+      <div
+        v-preload-images="images"
+        class="hidden grid-cols-[306px_minmax(0,1fr)] gap-6 xl:grid"
+      >
         <div
           role="tablist"
           aria-label="大家都在看主題"
@@ -53,12 +57,8 @@ function onKeydown(event: KeyboardEvent) {
             aria-controls="trending-panel"
             :aria-selected="active === i"
             :tabindex="active === i ? 0 : -1"
-            class="flex h-14 cursor-pointer items-center rounded-sm px-6 text-h5 font-black transition duration-300 hover:bg-accent-100"
-            :class="
-              active === i
-                ? 'bg-accent-100 text-neutral-600'
-                : 'text-neutral-500'
-            "
+            class="flex h-14 cursor-pointer items-center rounded-sm px-6 text-h5 font-black text-neutral-600 transition duration-300 hover:bg-accent-100"
+            :class="active === i && 'bg-accent-100'"
             @click="active = i"
           >
             <span aria-hidden="true" class="w-[22px] pl-1 text-left">·</span
@@ -105,7 +105,6 @@ function onKeydown(event: KeyboardEvent) {
                     width="212"
                     height="232"
                     loading="lazy"
-                    decoding="async"
                     class="size-full object-cover transition duration-500 hover:scale-105"
                   />
                 </div>
@@ -129,7 +128,7 @@ function onKeydown(event: KeyboardEvent) {
       </div>
 
       <!-- 手機與平板：橫向滑動卡片 -->
-      <ul class="carousel -mr-3 gap-6 pb-2 xl:hidden">
+      <ul v-preload-images class="carousel -mr-3 gap-6 pb-2 xl:hidden">
         <li v-for="tab in tabs" :key="tab.title" class="w-[327px] max-w-[88vw]">
           <article
             class="rounded-xl bg-white p-4 shadow-[0_2px_8px_0_#6E6B6714]"
@@ -137,9 +136,7 @@ function onKeydown(event: KeyboardEvent) {
             <h3 class="mb-3 text-h4-sm font-black text-accent-200">
               {{ tab.title }}
             </h3>
-            <ul
-              class="mb-4 flex flex-col gap-2 text-fs-1 font-semibold text-neutral-500"
-            >
+            <ul class="mb-4 flex flex-col gap-2 text-fs-1 text-neutral-500">
               <li v-for="article in tab.articles" :key="article.slug">
                 <NuxtLink
                   :to="articlePath(article.slug)"

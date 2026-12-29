@@ -1,5 +1,5 @@
 <template>
-  <section class="px-3 py-12 md:py-20">
+  <section class="px-3 pt-12 pb-[47px] md:py-20">
     <div
       class="mx-auto flex max-w-[1296px] flex-col items-center justify-between gap-4 text-center text-neutral-500 md:flex-row md:items-start"
     >

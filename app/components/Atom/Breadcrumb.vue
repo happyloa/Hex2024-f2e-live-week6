@@ -10,7 +10,10 @@ const crumbs = computed<Crumb[]>(() => [{ title: "首頁", to: "/" }, ...items])
 </script>
 
 <template>
-  <nav aria-label="麵包屑" class="text-sm tracking-wider md:pt-3 md:text-fs-1">
+  <nav
+    aria-label="麵包屑"
+    class="text-sm font-medium tracking-wider md:pt-3 md:text-fs-1 md:font-medium"
+  >
     <ol class="flex flex-wrap gap-x-[5px] leading-6 text-neutral-400">
       <li
         v-for="(crumb, i) in crumbs"

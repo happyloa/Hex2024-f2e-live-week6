@@ -71,7 +71,7 @@ usePageSeo(article.title, article.excerpt);
         </h1>
         <time
           :datetime="article.date"
-          class="mb-7 block text-fs-1 font-semibold text-neutral-300 md:mb-[42px] md:text-h6 md:font-bold"
+          class="mb-7 block text-fs-1 font-medium text-neutral-300 md:mb-[42px] md:text-h6 md:font-bold"
           >{{ formatDate(article.date) }}</time
         >
         <div
@@ -83,6 +83,7 @@ usePageSeo(article.title, article.excerpt);
         >
           <div
             class="flex flex-col gap-[23.5px] text-fs-1 text-neutral-500 md:gap-10"
+            :class="isLocked && 'max-md:text-[#09090b]'"
             :inert="isLocked"
           >
             <ArticlePrivateIsland v-if="isDesigned" />
@@ -107,7 +108,7 @@ usePageSeo(article.title, article.excerpt);
           </div>
           <div
             v-if="isLocked"
-            class="pointer-events-none absolute inset-0 bg-linear-to-t/srgb from-primary-100 to-transparent"
+            class="pointer-events-none absolute inset-0 bg-linear-to-t/srgb from-white to-transparent"
           />
         </div>
         <div
@@ -117,7 +118,8 @@ usePageSeo(article.title, article.excerpt);
           <p
             class="text-center text-h6 leading-6 font-bold text-neutral-500 md:leading-[19px]"
           >
-            本篇為會員專屬文章，<br class="md:hidden" />馬上訂閱瀏覽所有內容！
+            本篇為會員專屬文章<span class="max-md:hidden">，</span
+            ><br class="md:hidden" />馬上訂閱瀏覽所有內容！
           </p>
           <AtomButton text="我要訂閱" to="/plans" has-icon />
         </div>

@@ -10,7 +10,7 @@ const mobileImage = (image: string) =>
 </script>
 
 <template>
-  <section aria-labelledby="related-title" class="px-3 pb-[33px] md:pb-24">
+  <section aria-labelledby="related-title" class="px-3 pb-[35px] md:pb-24">
     <div class="mx-auto max-w-[856px]">
       <h2
         id="related-title"
@@ -19,6 +19,7 @@ const mobileImage = (image: string) =>
         延伸閱讀
       </h2>
       <ul
+        v-preload-images
         class="carousel -mr-3 items-start gap-6 sm:mr-0 sm:flex-col sm:items-stretch sm:gap-10 sm:overflow-visible"
       >
         <li
@@ -62,7 +63,7 @@ const mobileImage = (image: string) =>
                 >
               </h3>
               <p
-                class="mb-3 line-clamp-4 text-fs-1 text-neutral-400 sm:line-clamp-2"
+                class="-mr-0.5 mb-3 line-clamp-4 text-fs-1 text-neutral-400 sm:mr-0 sm:line-clamp-2"
               >
                 {{ article.excerpt }}
               </p>

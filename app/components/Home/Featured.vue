@@ -24,6 +24,7 @@ const { index, prev, next } = useCarousel(track, articles.length, {
       </h2>
       <ul
         ref="track"
+        v-preload-images
         class="carousel -mr-3 gap-6 md:row-span-2 md:mr-0 md:gap-12 md:pb-4"
       >
         <li
@@ -40,7 +41,7 @@ const { index, prev, next } = useCarousel(track, articles.length, {
       >
         <p
           aria-live="polite"
-          class="flex gap-2.5 font-newsreader text-fs-1 text-neutral-500"
+          class="flex gap-2.5 font-newsreader text-fs-1 font-normal text-neutral-500"
         >
           <span>{{ index + 1 }}</span>
           <span class="text-neutral-300">/</span>

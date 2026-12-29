@@ -17,7 +17,7 @@ export const timeline = [
     events: [
       {
         month: 3,
-        text: "vivre網站正式上線,除了原創文字內容,還加上了視訊、音訊等多媒體形式。",
+        text: "vivre 網站正式上線,除了原創文字內容,還加上了視訊、音訊等多媒體形式。",
       },
       {
         month: 7,

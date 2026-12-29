@@ -72,11 +72,11 @@ const submit = () =>
 const cardClass =
   "rounded-xl border border-primary-300 bg-white p-[23px] md:p-[39px]";
 const amountClass =
-  "font-newsreader text-base leading-5 tracking-widest md:text-xl md:leading-6";
+  "font-newsreader text-base leading-5 tracking-widest -mr-[0.1em] md:text-xl md:leading-6";
 </script>
 
 <template>
-  <section class="px-3 pt-[30px] pb-14 md:pt-[70px] md:pb-[100px]">
+  <section class="px-3 pt-[30px] pb-[58px] md:pt-[70px] md:pb-[100px]">
     <div class="mx-auto max-w-[1296px]">
       <AtomBreadcrumb
         :items="[{ title: '訂閱方案', to: '/plans' }, { title: '付款' }]"
@@ -186,7 +186,7 @@ const amountClass =
           </div>
         </div>
         <aside
-          class="flex flex-col gap-6 rounded-xl border border-accent-200 bg-white p-[23px] md:gap-10 md:p-[39px] lg:sticky lg:top-[148px]"
+          class="flex flex-col gap-6 rounded-xl border border-accent-200 bg-white p-[23px] md:gap-10 md:p-[39px] lg:sticky lg:top-[148px] [&_label]:text-[#52525b]"
         >
           <h2 class="text-h5 font-black text-accent-200 md:text-h4">
             訂單資訊
@@ -198,7 +198,7 @@ const amountClass =
               <h3 class="text-h6 leading-5 font-bold md:text-h5 md:font-black">
                 {{ order.plan.name }}方案
               </h3>
-              <span class="font-bold" :class="amountClass">{{
+              <span class="font-bold lg:mr-[19px]" :class="amountClass">{{
                 formatPrice(order.total)
               }}</span>
             </div>
@@ -233,7 +233,7 @@ const amountClass =
             </p>
           </div>
           <dl
-            class="flex flex-col gap-3 border-y border-neutral-200 pt-6 pb-[22px] text-h6 leading-5 font-bold md:leading-6"
+            class="flex flex-col gap-3 border-y border-neutral-200 pt-6 pb-[22px] text-h6 leading-5 font-bold text-[#52525b] md:leading-6"
           >
             <div class="flex items-center justify-between gap-3">
               <dt>小計</dt>
@@ -245,9 +245,9 @@ const amountClass =
             </div>
           </dl>
           <p class="flex items-start justify-between gap-3 font-bold">
-            <span class="text-h6">總計</span>
+            <span class="text-h6 text-[#52525b]">總計</span>
             <span
-              class="font-newsreader text-2xl tracking-widest text-[#09090b] md:text-[1.75rem] md:leading-[34px]"
+              class="-mr-[0.1em] font-newsreader text-2xl leading-[29px] tracking-widest text-[#09090b] md:text-[1.75rem] md:leading-[34px]"
               >{{ formatPrice(order.total) }}</span
             >
           </p>

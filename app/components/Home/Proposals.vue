@@ -9,7 +9,7 @@ const items = proposals.map((item) => ({
 </script>
 
 <template>
-  <section class="bg-primary-200 py-12 md:py-20">
+  <section class="bg-primary-200 pt-12 pb-[46px] md:py-20">
     <div
       class="mx-auto flex max-w-[1320px] flex-col gap-[46px] px-3 md:gap-12 xl:flex-row xl:items-center xl:justify-between"
     >
@@ -31,6 +31,7 @@ const items = proposals.map((item) => ({
         <AtomButton text="馬上訂閱" to="/plans" has-icon />
       </div>
       <ul
+        v-preload-images
         class="carousel -mr-3 gap-6 pt-4 xl:mr-0 xl:grid xl:grid-flow-col xl:grid-rows-2 xl:gap-y-10 xl:overflow-visible xl:pb-16"
       >
         <li
