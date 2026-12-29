@@ -72,7 +72,7 @@ const providers = ["Google", "Facebook"];
         :class="isRegister ? 'mb-6' : 'mb-[22px]'"
       />
       <p
-        class="flex items-center gap-3 text-fs-1 leading-[22px] font-normal text-neutral-300 before:h-px before:flex-1 before:bg-neutral-200 after:h-px after:flex-1 after:bg-neutral-200 md:mb-10"
+        class="flex items-center gap-3 text-fs-1 leading-[22px] font-normal text-neutral-300 before:h-px before:flex-1 before:bg-neutral-200 after:h-px after:flex-1 after:bg-neutral-200 md:mb-10 md:after:basis-[30px]"
         :class="isRegister ? 'mb-6' : 'mb-[22px]'"
       >
         或以其他方式{{ action }}

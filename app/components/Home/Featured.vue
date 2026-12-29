@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { getArticle } from "~/data/articles";
+import { DESIGNED_ARTICLE, getArticle } from "~/data/articles";
 import { featuredSlugs } from "~/data/home";
 
 const articles = featuredSlugs.map(getArticle);
@@ -33,7 +33,11 @@ const { index, prev, next } = useCarousel(track, articles.length, {
           :inert="i >= articles.length"
           class="w-[326px] max-w-[88vw] md:w-full xl:w-[calc((100%-48px)/2)]"
         >
-          <ArticleCard :article="article" />
+          <!-- 設計稿的第一張卡片沒有「會員專屬」標籤 -->
+          <ArticleCard
+            :article="article"
+            :hide-badge="article.slug === DESIGNED_ARTICLE"
+          />
         </li>
       </ul>
       <div

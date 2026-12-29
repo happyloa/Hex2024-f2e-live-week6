@@ -2,9 +2,10 @@
 import { articlePath, type Article } from "~/data/articles";
 
 /** 直式文章卡：首頁精選與文章列表共用 */
-const { heading = "h3" } = defineProps<{
+const { heading = "h3", hideBadge = false } = defineProps<{
   article: Article;
   heading?: "h2" | "h3";
+  hideBadge?: boolean;
 }>();
 </script>
 
@@ -36,7 +37,7 @@ const { heading = "h3" } = defineProps<{
         >{{ article.title }}</NuxtLink
       >
     </component>
-    <p class="mb-6 line-clamp-4 text-fs-1 text-neutral-400">
+    <p class="mr-1 mb-6 line-clamp-4 text-fs-1 text-neutral-400 md:-mr-1">
       {{ article.excerpt }}
     </p>
     <div class="mt-auto flex items-center justify-between pb-[22px] md:pb-6">
@@ -47,7 +48,7 @@ const { heading = "h3" } = defineProps<{
         class="py-2 text-xl leading-6"
       />
       <AtomTag
-        v-if="article.membersOnly"
+        v-if="article.membersOnly && !hideBadge"
         :to="{ path: '/articles', query: { member: '1' } }"
         class="text-h6"
         >會員專屬</AtomTag

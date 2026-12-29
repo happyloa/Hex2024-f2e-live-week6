@@ -427,7 +427,7 @@ export const articles: Article[] = [
     ],
     topic: "品味設計家",
     date: "2024-01-24",
-    image: desktop("home/projects-2"),
+    image: desktop("home/theme-5"),
     tags: ["居家", "選物"],
   },
   {

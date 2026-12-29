@@ -24,7 +24,11 @@ const items = proposals.map((item) => ({
         <h2
           class="mb-5 text-h2-sm leading-9 font-black text-neutral-500 md:mb-9 md:text-h2 md:leading-[1.2] xl:whitespace-nowrap"
         >
-          Vivre <br class="md:hidden" />給你意想不到<span class="max-md:hidden"
+          <span
+            class="relative -top-[3px] font-humanist text-[1.05em] leading-none font-bold md:top-0 md:mr-[11px]"
+            >Vivre</span
+          >
+          <br class="md:hidden" />給你意想不到<span class="max-md:hidden"
             >的</span
           >生活風格提案
         </h2>

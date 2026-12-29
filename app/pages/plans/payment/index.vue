@@ -156,7 +156,7 @@ const amountClass =
                 placeholder="1234 5678 1234 5678"
                 autocomplete="cc-number"
                 inputmode="numeric"
-                class="col-span-2"
+                class="col-span-2 [&_input]:placeholder:tracking-[0.067em]"
                 :error="errors['card-number']"
               />
               <FormField

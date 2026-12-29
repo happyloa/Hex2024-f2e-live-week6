@@ -1,7 +1,7 @@
 <template>
   <section class="lg:px-3 lg:py-20">
     <div
-      class="relative isolate mx-auto flex h-[528px] max-w-[1296px] flex-col items-center justify-end overflow-hidden px-3 pb-12 text-center text-white sm:h-[621px] sm:items-start sm:justify-center sm:px-[60px] sm:py-0 sm:text-left"
+      class="relative isolate mx-auto flex h-[551px] max-w-[1296px] flex-col items-center justify-end overflow-hidden px-3 pb-12 text-center text-white sm:h-[621px] sm:items-start sm:justify-center sm:px-[60px] sm:py-0 sm:text-left"
     >
       <AtomPicture
         name="home/banner"

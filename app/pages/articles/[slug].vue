@@ -108,7 +108,7 @@ usePageSeo(article.title, article.excerpt);
           </div>
           <div
             v-if="isLocked"
-            class="pointer-events-none absolute inset-0 bg-linear-to-t/srgb from-white to-transparent"
+            class="pointer-events-none absolute inset-x-0 top-0 -bottom-2.5 bg-linear-to-t/srgb from-white to-transparent md:-bottom-2"
           />
         </div>
         <div

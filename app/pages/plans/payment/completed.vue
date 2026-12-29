@@ -50,7 +50,7 @@ const order = computed(() =>
             {{ order.plan.name }}方案
           </h3>
           <span
-            class="-mr-[0.1em] font-newsreader text-base leading-5 font-bold tracking-widest md:text-xl md:leading-6"
+            class="-mr-[0.1em] font-newsreader text-base leading-5 font-bold tracking-widest md:relative md:top-px md:-mr-[0.07em] md:font-humanist md:text-[1.375rem] md:leading-6 md:tracking-[0.07em]"
             >{{ formatPrice(order.total) }}</span
           >
         </div>

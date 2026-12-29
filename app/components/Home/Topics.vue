@@ -3,7 +3,7 @@ import { topicPath, topics } from "~/data/articles";
 </script>
 
 <template>
-  <section class="px-3 pt-[72px] pb-12 md:py-20">
+  <section class="px-3 pt-[49px] pb-12 md:py-20">
     <div class="mx-auto max-w-[1296px]">
       <h2 class="mb-6 text-h2-sm font-black text-neutral-500 md:text-h2">
         熱門主題

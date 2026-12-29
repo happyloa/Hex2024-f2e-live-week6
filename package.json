@@ -19,6 +19,7 @@
   "devDependencies": {
     "@fontsource-variable/newsreader": "^6.0.2",
     "@fontsource-variable/noto-serif-tc": "^6.0.0",
+    "@fontsource/libertinus-sans": "^6.0.1",
     "@tailwindcss/vite": "^4.3.5",
     "prettier": "^3.10.3",
     "prettier-plugin-tailwindcss": "^0.8.1",

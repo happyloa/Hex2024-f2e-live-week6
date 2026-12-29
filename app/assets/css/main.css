@@ -1,6 +1,7 @@
 @import "tailwindcss";
 @import "@fontsource-variable/noto-serif-tc/wght.css";
 @import "@fontsource-variable/newsreader/wght.css";
+@import "@fontsource/libertinus-sans/latin-700.css";
 
 @theme {
   --color-primary-100: #fffdf5;
@@ -53,6 +54,7 @@
   --text-fs-1--font-weight: 600;
   --font-serif: "Noto Serif TC Variable", serif;
   --font-newsreader: "Newsreader Variable", serif;
+  --font-humanist: "Libertinus Sans", sans-serif;
 }
 @layer base {
   html {
